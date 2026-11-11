@@ -3,7 +3,7 @@
 ## 1. Provenance of Historical Benchmark Data
 
 The legacy FLake web service was originally hosted at IGB Berlin (Institute of Freshwater Ecology and Inland Fisheries) at:
-`https://nimbus.igb-berlin.de/`
+`https://nimbus.igb-berlin.de/index.php/s/gztFF7DfNryYSSs`
 
 The historical setup archive contained:
 - `FLAKEweb.exe`: 32-bit Windows binary compiled with Compaq/Intel Visual Fortran.
