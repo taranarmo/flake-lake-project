@@ -1,0 +1,78 @@
+# FLake Lake Model & WebAssembly Suite
+
+A unified meta-workspace containing the complete development context, source repositories, documentation, and tooling for the **FLake (Freshwater Lake Model)** and its modern **WebAssembly client-side runtime**.
+
+---
+
+## Repository Topology
+
+This meta-project coordinates two core git submodules:
+
+```
+flake-lake-project/ (Private Meta-Workspace)
+├── flake-lake-model/        [Git Submodule: taranarmo/flake-lake-model]
+│   └── Modernized Fortran 90 core physics library, CMake build system, C ABI interfaces, and CLI.
+├── flake-lake-model-wasm/   [Git Submodule: taranarmo/flake-lake-model-wasm]
+│   └── WebAssembly engine (LFortran), pure client-side simulation runtime, GitHub Pages web application.
+├── docs/                    [Comprehensive Context & Specifications]
+│   ├── CONTEXT.md           - Physical parameterization, equations, history, forcing modes.
+│   ├── ARCHITECTURE.md      - WebAssembly linear memory layout, pointers, data flows.
+│   ├── DEVELOPMENT.md       - Development workflows, compiling WASM, running tests.
+│   ├── CLIMATOLOGY.md       - Global Fourier harmonic climatology & AR(1) synoptic formulation.
+│   └── IGB_BENCHMARK.md     - Historical IGB Berlin CGI ground truth verification.
+├── flake-lake.code-workspace [Multi-root IDE workspace configuration]
+├── flake.nix                [Hermetic Nix flake providing unified shells & build targets]
+└── Makefile                 [Convenient development shortcuts]
+```
+
+---
+
+## Quickstart
+
+### 1. Cloning with Submodules
+```bash
+git clone --recursive git@github.com:taranarmo/flake-lake-project.git
+cd flake-lake-project
+```
+
+### 2. Hermetic Environment via Nix
+```bash
+nix develop
+```
+
+### 3. Common Development Commands
+```bash
+# Build both the Fortran CLI model and WebAssembly static site
+make build
+
+# Run all test suites (Fortran CTest + Node.js WASM verification)
+make test
+
+# Launch local development web server (http://localhost:8000)
+make serve
+
+# Update submodules to latest remote HEAD
+make sync
+```
+
+---
+
+## Component Matrix
+
+| Component | Repository | Language / Target | Key Responsibilities |
+| :--- | :--- | :--- | :--- |
+| **FLake Core** | [`flake-lake-model`](./flake-lake-model) | Fortran 90, C ABI | 1D bulk thermodynamics, self-similarity profiles, ice/snow physics. |
+| **WASM Engine** | [`flake-lake-model-wasm`](./flake-lake-model-wasm) | LFortran, WASM32, JS | WebAssembly byte-code wrapper (`flake-engine.js`), memory views, cyclic ODE equilibrium solver. |
+| **Web Dashboard** | [`flake-lake-model-wasm`](./flake-lake-model-wasm) | HTML5, CSS3, Canvas | Zero-backend client-side web application on GitHub Pages, 5 forcing modes, interactive map picker. |
+| **Planetary Grid**| [`flake-lake-model-wasm`](./flake-lake-model-wasm) | Python, JSON (84 KB) | Global terrestrial Fourier harmonic climatology derived from NOAA GDAS1. |
+
+---
+
+## Deep-Dive Documentation
+
+For detailed technical references, consult the [docs/](./docs/) directory:
+- [Domain & Physics Context](./docs/CONTEXT.md)
+- [System Architecture & Memory Layout](./docs/ARCHITECTURE.md)
+- [Development Workflows & WASM Compilation](./docs/DEVELOPMENT.md)
+- [Planetary Harmonic Climatology Formulation](./docs/CLIMATOLOGY.md)
+- [IGB Berlin Ground Truth Benchmark](./docs/IGB_BENCHMARK.md)

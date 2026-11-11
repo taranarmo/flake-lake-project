@@ -1,0 +1,49 @@
+{
+  "folders": [
+    {
+      "name": "Project Meta & Docs",
+      "path": "."
+    },
+    {
+      "name": "FLake Fortran Model",
+      "path": "flake-lake-model"
+    },
+    {
+      "name": "FLake WASM Runtime & UI",
+      "path": "flake-lake-model-wasm"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true,
+      "**/.svn": true,
+      "**/.hg": true,
+      "**/CVS": true,
+      "**/.DS_Store": true,
+      "**/Thumbs.db": true,
+      "**/result": true,
+      "**/result-*": true
+    },
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.renderWhitespace": "selection",
+    "files.trimTrailingWhitespace": true,
+    "[fortran]": {
+      "editor.tabSize": 4
+    },
+    "[python]": {
+      "editor.tabSize": 4
+    },
+    "fortran.linter.compiler": "gfortran",
+    "cmake.sourceDirectory": "${workspaceFolder:FLake Fortran Model}"
+  },
+  "extensions": {
+    "recommendations": [
+      "krvichot.fortran-modern",
+      "ms-vscode.cmake-tools",
+      "twxs.cmake",
+      "jnoortheen.nix-ide",
+      "dbaeumer.vscode-eslint"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+[submodule "flake-lake-model"]
+	path = flake-lake-model
+	url = git@github.com:taranarmo/flake-lake-model.git
+[submodule "flake-lake-model-wasm"]
+	path = flake-lake-model-wasm
+	url = git@github.com:taranarmo/flake-lake-model-wasm.git

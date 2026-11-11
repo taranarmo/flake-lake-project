@@ -1,0 +1,31 @@
+# Nix build outputs
+result
+result-*
+.direnv/
+
+# Build and temporary files
+build/
+dist/
+_site/
+*.o
+*.mod
+*.a
+*.so
+*.dylib
+*.wasm.tmp
+
+# Python / virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+# Editor / IDE artifacts (exclude user specific configs, keep workspace)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.swp
+*~
+.DS_Store
