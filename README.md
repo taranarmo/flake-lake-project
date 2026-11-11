@@ -48,6 +48,10 @@ make build
 # Run all test suites (Fortran CTest + Node.js WASM verification)
 make test
 
+# Build and test reproducible Docker container runtime via Nix
+make docker
+make docker-test
+
 # Launch local development web server (http://localhost:8000)
 make serve
 
@@ -62,6 +66,7 @@ make sync
 | Component | Repository | Language / Target | Key Responsibilities |
 | :--- | :--- | :--- | :--- |
 | **FLake Core** | [`flake-lake-model`](./flake-lake-model) | Fortran 90, C ABI | 1D bulk thermodynamics, self-similarity profiles, ice/snow physics. |
+| **OCI Container**| [`flake-lake-model`](./flake-lake-model) | Nix / Docker, OCI | Reproducible hermetic CLI container runtime with bundled verification datasets. |
 | **WASM Engine** | [`flake-lake-model-wasm`](./flake-lake-model-wasm) | LFortran, WASM32, JS | WebAssembly byte-code wrapper (`flake-engine.js`), memory views, cyclic ODE equilibrium solver. |
 | **Web Dashboard** | [`flake-lake-model-wasm`](./flake-lake-model-wasm) | HTML5, CSS3, Canvas | Zero-backend client-side web application on GitHub Pages, 5 forcing modes, interactive map picker. |
 | **Planetary Grid**| [`flake-lake-model-wasm`](./flake-lake-model-wasm) | Python, JSON (84 KB) | Global terrestrial Fourier harmonic climatology derived from NOAA GDAS1. |

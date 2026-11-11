@@ -4,11 +4,11 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-lake-model = {
-      url = "path:./flake-lake-model";
+      url = "git+file:./flake-lake-model";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-lake-model-wasm = {
-      url = "path:./flake-lake-model-wasm";
+      url = "git+file:./flake-lake-model-wasm";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-lake-model.follows = "flake-lake-model";
     };
@@ -24,12 +24,14 @@
         site = flake-lake-model-wasm.packages.${system}.site;
         wasm = flake-lake-model-wasm.packages.${system}.wasm;
         model = flake-lake-model.packages.${system}.default;
+        docker = flake-lake-model.packages.${system}.docker;
       });
 
       apps = eachSystem (system: {
         default = flake-lake-model-wasm.apps.${system}.default;
         site = flake-lake-model-wasm.apps.${system}.default;
         cli = flake-lake-model.apps.${system}.default;
+        dockerStream = flake-lake-model.apps.${system}.dockerStream;
       });
 
       devShells = eachSystem (system:
