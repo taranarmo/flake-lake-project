@@ -38,18 +38,17 @@ The thermodynamic state of a lake at time step $n$ is completely defined by 10 p
 ## 2. Project Evolution & Modernization
 
 ### Phase 1: Modern Fortran Library & CLI (`flake-lake-model`)
-- **Modern Build System**: Replaced legacy unstructured Fortran 77/90 scripts with standard CMake 3.20+ and ISO C interoperability (`bind(C)`).
-- **Core Library & CLI**: Encapsulated physical subroutines into modules:
-  - `flake_derivedtypes.f90`: Model parameters, constants, and data structures.
-  - `flake_driver.f90`: C-ABI entry points and memory synchronization.
-  - `flake_interface.f90`: Direct step calculations and ODE stepping.
-  - `flake_paramoptic.f90`: Water optics and light attenuation.
-  - `flake_radflux.f90`: Solar radiation and longwave fluxes.
-  - `sfcflx.f90`: Monin-Obukhov atmospheric surface exchange.
+- **Modern Build System**: Replaced legacy unstructured scripts with standard CMake 3.16+ and GNU Makefile builds.
+- **Core Library & CLI**: Modularized physical subroutines:
+  - `data_parameters.f90`, `flake_derivedtypes.f90`, `flake_parameters.f90`, `flake_configure.f90`
+  - `flake_albedo_ref.f90`, `flake_paramoptic_ref.f90`, `flake.f90` (including `flake_driver.incf`, `flake_radflux.incf`)
+  - `SfcFlx.f90`: Monin-Obukhov atmospheric surface exchange
+  - `src_flake_interface_1D.f90`: Subroutine interface orchestrating surface fluxes and ODE stepping
+  - `app/flake_cli.f90`: Namelist-driven standalone CLI executable
 - **Hermetic Nix Flake**: Provides isolated builds under GCC/GFortran without host pollution.
 
 ### Phase 2: WebAssembly Compilation via LFortran
-- **Compiler**: Compiled directly from Fortran into WebAssembly byte-code using **LFortran 0.68.0** (`--target wasm32 -O3 --static -Wno-error=unused-variable`).
+- **Compiler**: Compiled into WebAssembly byte-code using **LFortran 0.68.0** (`--show-llvm` -> `llc -march=wasm32` -> `wasm-ld`).
 - **Memory Layout**: Linear WASM memory (`WebAssembly.Memory`) with structured 64-bit float pointers initialized at heap offset `__heap_base + 128`.
 - **Zero Server Compute**: The entire physics engine runs purely client-side inside the user's browser, eliminating hosting infrastructure costs and server dependencies.
 

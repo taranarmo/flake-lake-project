@@ -80,4 +80,5 @@ For detailed technical references, consult the [docs/](./docs/) directory:
 - [System Architecture & Memory Layout](./docs/ARCHITECTURE.md)
 - [Development Workflows & WASM Compilation](./docs/DEVELOPMENT.md)
 - [Planetary Harmonic Climatology Formulation](./docs/CLIMATOLOGY.md)
+- [Perpetual Ice Root Cause Report](./docs/PERPETUAL_ICE_ROOT_CAUSE.md)
 - [IGB Berlin Ground Truth Benchmark](./docs/IGB_BENCHMARK.md)

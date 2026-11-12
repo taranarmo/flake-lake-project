@@ -51,31 +51,23 @@ Serves the application locally at `http://localhost:8000`.
 
 When modifying physics in `flake-lake-model/src/`:
 
-1. Build the new WebAssembly binary using LFortran:
+1. Enter the WebAssembly Nix development shell (contains `lfortran`, `llc`, and `wasm-ld`):
+   ```bash
+   nix develop ./flake-lake-model-wasm
+   ```
+2. Run the automated build script:
    ```bash
    cd flake-lake-model-wasm
-   lfortran --target wasm32 -O3 --static -Wno-error=unused-variable \
-     ../flake-lake-model/src/flake_derivedtypes.f90 \
-     ../flake-lake-model/src/flake_paramoptic.f90 \
-     ../flake-lake-model/src/flake_radflux.f90 \
-     ../flake-lake-model/src/sfcflx.f90 \
-     ../flake-lake-model/src/flake_interface.f90 \
-     ../flake-lake-model/src/flake_driver.f90 \
-     -o flake.wasm
+   ./build.sh
    ```
-2. Regenerate the embedded Base64 fallback file:
-   ```bash
-   node -e "
-   const fs = require('fs');
-   const wasm = fs.readFileSync('flake.wasm');
-   fs.writeFileSync('wasm-base64.js', 'module.exports = \"' + wasm.toString('base64') + '\";\n');
-   "
-   ```
-3. Copy both `flake.wasm` and `wasm-base64.js` to `model/` directory:
-   ```bash
-   cp flake.wasm wasm-base64.js model/
-   ```
-4. Run tests to confirm zero regressions:
+   Under the hood, this pipeline executes:
+   - Module pre-compilation (`lfortran -c` on `data_parameters.f90`, `flake_derivedtypes.f90`, `flake_parameters.f90`, `flake_configure.f90`, `flake_albedo_ref.f90`, `flake_paramoptic_ref.f90`, `flake.f90`, `SfcFlx.f90`)
+   - LLVM IR generation: `lfortran --show-llvm -c src_flake_interface_1D.f90 > flake.ll`
+   - WASM object compilation: `llc -march=wasm32 -filetype=obj flake.ll -o flake.o`
+   - WebAssembly linking: `wasm-ld --no-entry --export-all --import-undefined flake.o -o flake.wasm`
+   - Embedded Base64 generation into `wasm-base64.js` (`(typeof window !== "undefined" ? window : globalThis).FLAKE_WASM_BASE64 = ...`)
+   - Syncs `flake.wasm` and `wasm-base64.js` to `model/`
+3. Run tests to confirm zero regressions:
    ```bash
    node test_flake_wasm.js
    ```

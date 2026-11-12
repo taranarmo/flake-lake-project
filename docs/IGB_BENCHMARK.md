@@ -18,8 +18,8 @@ The historical setup archive contained:
 
 ### Benchmark Parameters (Sakhalin Reference)
 - Coordinates: $49.0^\circ\text{N}, 145.0^\circ\text{E}$
-- Lake Depth: $10.0\text{ m}$
-- Wind Fetch: $1,000\text{ m}$
+- Lake Depth: $7.5\text{ m}$
+- Wind Fetch: $2,000\text{ m}$
 - Water Clarity (Light Extinction): $1.0\text{ m}^{-1}$
 - Time Step: $10,800\text{ s}$ (3 hours)
 - Simulation Length: 2,919 steps (full annual cycle)

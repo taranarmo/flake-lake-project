@@ -10,8 +10,7 @@ too long everywhere, and the locations are too similar to each other.
 
 ## Reproduction
 
-Harmonic generator + `runPerpetualYear` run in Node (depth 12 m, 5 cycles). Script:
-`~/.gemini/antigravity-cli/brain/3199eff9-075e-46da-868c-9a18c7b3ba36/scratch/repro.js`.
+Harmonic generator + `runPerpetualYear` run in Node (depth 12 m, 5 cycles).
 
 | Location | Real ice dates (from forcing) | Dates shown on the chart | Max ice |
 |---|---|---|---|

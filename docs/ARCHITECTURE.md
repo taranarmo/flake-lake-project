@@ -52,31 +52,37 @@ $$\text{heapStart} = \lceil \frac{\text{\_\_heap\_base}}{8} \rceil \times 8 + 12
 | `p.h_snow_in` / `out` | Input/Output | Snow thickness ($h_{snow}$, m) |
 | `p.T_snow_in` / `out` | Input/Output | Snow surface temperature ($T_{snow}$, K) |
 | `p.T_B1_in` / `out` | Input/Output | Sediment layer top temperature ($T_{B1}$, K) |
-| `p.h_B1_in` / `out` | Input/Output | Sediment thermal boundary layer ($H_{B1}$, m) |
+| `p.H_B1_in` / `out` | Input/Output | Sediment thermal boundary layer ($H_{B1}$, m) |
 | `p.depth_w` | Configuration | Mean lake depth ($D$, m) |
 | `p.fetch` | Configuration | Wind fetch distance ($L_x$, m) |
-| `p.extin_coef_opt` | Configuration | Light extinction coefficient ($\gamma$, $\text{m}^{-1}$) |
+| `p.depth_bs` | Configuration | Thermally active sediment layer depth ($D_{bs}$, m) |
+| `p.T_bs` | Configuration | Outer sediment boundary temperature ($T_{bs}$, K) |
+| `p.opticpar_water_extincoef` | Configuration | Light extinction coefficient ($\gamma$, $\text{m}^{-1}$) |
 | `p.par_Coriolis` | Configuration | Coriolis parameter ($f = 2\Omega\sin\phi$, $\text{s}^{-1}$) |
 | `p.del_time` | Timestep | Integration timestep ($\Delta t$, s) |
-| `p.I_atm` | Forcing | Downward solar radiation ($I_{atm}$, $\text{W/m}^2$) |
-| `p.Q_atm` | Forcing | Downward longwave radiation ($Q_{atm}$, $\text{W/m}^2$) |
-| `p.u_star` | Forcing | Friction velocity in air ($u_*$, m/s) |
-| `p.del_T` | Forcing | Air-water temperature difference ($\Delta T$, K) |
-| `p.del_q` | Forcing | Air-water specific humidity difference ($\Delta q$, kg/kg) |
+| `p.I_atm_in` | Forcing | Downward solar radiation ($I_{atm}$, $\text{W/m}^2$) |
+| `p.Q_atm_lw_in` | Forcing | Downward atmospheric longwave radiation ($Q_{lw}$, $\text{W/m}^2$) |
+| `p.U_a_in` | Forcing | Wind speed ($U_a$, m/s) |
+| `p.T_a_in` | Forcing | Air temperature ($T_a$, K) |
+| `p.q_a_in` | Forcing | Air specific humidity ($q_a$, kg/kg) |
+| `p.P_a_in` | Forcing | Surface atmospheric pressure ($P_a$, Pa) |
+| `p.dMsnowdt_in` | Forcing | Snow accumulation rate ($\dot{M}_{snow}$, kg/(m²·s)) |
 
 ---
 
-## 2. Fortran / C ABI Interoperability
+## 2. WebAssembly Entry Point & Memory Interface
 
-The entry point into the Fortran thermodynamic ODE stepping is exported via C-calling convention in `flake_driver.f90`:
+The main entry point into the Fortran thermodynamic ODE stepping is exported directly as `flake_interface` from `src_flake_interface_1D.f90`:
 
 ```fortran
-subroutine flake_radflux_driver( ... ) bind(C, name="flake_radflux_driver")
-subroutine flake_interface_step( ... ) bind(C, name="flake_interface_step")
+subroutine flake_interface ( dMsnowdt_in, I_atm_in, Q_atm_lw_in, height_u_in, height_tq_in, &
+                             U_a_in, T_a_in, q_a_in, P_a_in, &
+                             depth_w, fetch, depth_bs, T_bs, par_Coriolis, del_time, &
+                             ... )
 ```
 
 When called from JavaScript in `FLakeEngine.step()`:
-1. JavaScript populates input pointers in `memView` (`Float64Array`).
-2. Invokes WebAssembly export `this.instance.exports.flake_interface_step(...)`.
-3. Reads output pointers from `memView` and updates internal engine state.
+1. JavaScript populates input pointers in `memView` (`DataView` over linear `WebAssembly.Memory`).
+2. Invokes WebAssembly export `this.instance.exports.flake_interface(...)` passing linear memory pointer offsets.
+3. Reads updated output pointers from `memView` and synchronizes internal engine state.
 4. Computes self-similarity thermocline profiles using universal polynomial $\Phi_T(\zeta)$.
