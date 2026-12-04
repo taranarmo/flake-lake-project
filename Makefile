@@ -1,4 +1,4 @@
-.PHONY: all build build-model build-wasm build-site test test-model test-wasm docker docker-stream docker-test serve sync clean
+.PHONY: all build build-model build-wasm build-site build-jupyterlite jupyterlite test test-model test-wasm docker docker-stream docker-test serve sync clean
 
 all: build test
 
@@ -12,6 +12,10 @@ build-model:
 build-site:
 	@echo "=== Building FLake WebAssembly Site ==="
 	@cd flake-lake-model-wasm && uv run build_site.py
+
+build-jupyterlite jupyterlite:
+	@echo "=== Building FLake JupyterLite Lab (Fortran & Python) ==="
+	@cd flake-lake-model-wasm && bash ./scripts/build_jupyterlite.sh
 
 test: test-model test-wasm
 
@@ -38,8 +42,7 @@ docker-test: docker
 
 serve:
 	@echo "=== Serving FLake Web Application on http://localhost:8000 ==="
-	@cd flake-lake-model-wasm && uv run build_site.py
-	@python3 -m http.server 8000 --directory flake-lake-model-wasm/_site
+	@cd flake-lake-model-wasm && uv run build_site.py && uv run python scripts/serve.py _site 8000
 
 sync:
 	@echo "=== Updating Submodules to Remote HEAD ==="
@@ -49,5 +52,5 @@ sync:
 clean:
 	@echo "=== Cleaning Build Artifacts ==="
 	@rm -rf flake-lake-model/build
-	@rm -rf flake-lake-model-wasm/_site
+	@rm -rf flake-lake-model-wasm/_site flake-lake-model-wasm/_jupyterlite
 	@rm -rf result result-*

@@ -45,6 +45,9 @@ nix develop
 # Build both the Fortran CLI model and WebAssembly static site
 make build
 
+# Build the in-browser JupyterLite Lab (Fortran + Python kernels from emscripten-forge-4x)
+make jupyterlite
+
 # Run all test suites (Fortran CTest + Node.js WASM verification)
 make test
 
@@ -68,6 +71,7 @@ make sync
 | **FLake Core** | [`flake-lake-model`](./flake-lake-model) | Fortran 90, C ABI | 1D bulk thermodynamics, self-similarity profiles, ice/snow physics. |
 | **OCI Container**| [`flake-lake-model`](./flake-lake-model) | Nix / Docker, OCI | Reproducible hermetic CLI container runtime with bundled verification datasets. |
 | **WASM Engine** | [`flake-lake-model-wasm`](./flake-lake-model-wasm) | LFortran, WASM32, JS | WebAssembly byte-code wrapper (`flake-engine.js`), memory views, cyclic ODE equilibrium solver. |
+| **JupyterLite Lab** | [`flake-lake-model-wasm/jupyter`](./flake-lake-model-wasm/jupyter) | `xeus-lfortran`, `xeus-python` | Client-side Fortran & Python notebooks with FLake physics, forcing generator, and Matplotlib/SVG plots. |
 | **Web Dashboard** | [`flake-lake-model-wasm`](./flake-lake-model-wasm) | HTML5, CSS3, Canvas | Zero-backend client-side web application on GitHub Pages, 5 forcing modes, interactive map picker. |
 | **Planetary Grid**| [`flake-lake-model-wasm`](./flake-lake-model-wasm) | Python, JSON (84 KB) | Global terrestrial Fourier harmonic climatology derived from NOAA GDAS1. |
 

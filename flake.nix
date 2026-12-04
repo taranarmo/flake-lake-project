@@ -30,6 +30,7 @@
       apps = eachSystem (system: {
         default = flake-lake-model-wasm.apps.${system}.default;
         site = flake-lake-model-wasm.apps.${system}.default;
+        jupyterlite = flake-lake-model-wasm.apps.${system}.jupyterlite;
         cli = flake-lake-model.apps.${system}.default;
         dockerStream = flake-lake-model.apps.${system}.dockerStream;
       });
@@ -47,6 +48,7 @@
               pkgs.nodejs
               pkgs.python3
               pkgs.python3Packages.uv
+              pkgs.micromamba
               pkgs.git
               pkgs.gh
             ];
@@ -60,10 +62,11 @@
               echo "   - flake-lake-model-wasm: WebAssembly runtime & web app"
               echo ""
               echo " Quick Commands:"
-              echo "   make test       - Run all Fortran and WASM test suites"
-              echo "   make build      - Build Fortran CLI and WebAssembly site"
-              echo "   make serve      - Serve WebAssembly application (port 8000)"
-              echo "   make sync       - Update submodules to remote HEAD"
+              echo "   make test         - Run all Fortran and WASM test suites"
+              echo "   make build        - Build Fortran CLI and WebAssembly site"
+              echo "   make jupyterlite  - Build JupyterLite (Fortran & Python) lab"
+              echo "   make serve        - Serve WebAssembly application (port 8000)"
+              echo "   make sync         - Update submodules to remote HEAD"
               echo "=========================================================="
             '';
           };
