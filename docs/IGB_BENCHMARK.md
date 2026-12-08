@@ -27,11 +27,11 @@ The historical setup archive contained:
 ### Comparative Results
 | Metric | Historical IGB CGI (`FLAKEweb.exe`) | Modern WASM Runtime (`flake.wasm`) | Difference |
 | :--- | :--- | :--- | :--- |
-| **Mean Surface Temp ($T_{sfc}$)** | $5.412^\circ\text{C}$ | $5.419^\circ\text{C}$ | **$0.007^\circ\text{C}$** |
-| **Final Step $T_{sfc}$** | $7.316^\circ\text{C}$ | $7.200^\circ\text{C}$ | **$0.116^\circ\text{C}$** |
-| **Mean Absolute $T_{sfc}$ Error** | Reference | $1.254^\circ\text{C}$ | **$< 1.5^\circ\text{C}$** |
-| **Max Ice Thickness** | $0.767\text{ m}$ ($76.7\text{ cm}$) | $0.752\text{ m}$ ($75.2\text{ cm}$) | **$1.5\text{ cm}$** |
-| **Ice Duration** | 137 days | 131 days | **6 days** |
+| **Mean Surface Temp ($T_{sfc}$)** | $5.382^\circ\text{C}$ | $5.190^\circ\text{C}$ | **$0.192^\circ\text{C}$** |
+| **Final Step $T_{sfc}$** | $7.316^\circ\text{C}$ | $7.207^\circ\text{C}$ | **$0.109^\circ\text{C}$** |
+| **Mean Absolute $T_{sfc}$ Error** | Reference | $0.975^\circ\text{C}$ | **$< 1.5^\circ\text{C}$** |
+| **Max Ice Thickness** | $0.744\text{ m}$ ($74.4\text{ cm}$) | $0.782\text{ m}$ ($78.2\text{ cm}$) | **$3.8\text{ cm}$** |
+| **Ice Duration** | 135 days | 138 days | **3 days** |
 | **Thermal Regime** | Dimictic | Dimictic | **Identical** |
 
 The minor differences are attributable to 32-bit vs 64-bit IEEE-754 floating-point rounding differences in compiler mathematical libraries (Compaq Visual Fortran vs LLVM/LFortran WASM32 target).
