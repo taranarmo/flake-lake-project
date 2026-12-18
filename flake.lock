@@ -32,11 +32,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797629051,
-        "narHash": "sha256-KNyhNwdNFrkG/wSPNfMxtGzIM/OP35pzcWf1BphhMQs=",
+        "lastModified": 1797629329,
+        "narHash": "sha256-NtCSTNvGE5Btk3PCA8xCyN5suUK0SyfRPJ1JysnWBdk=",
         "ref": "refs/heads/master",
-        "rev": "b0021f226085b6cb577a03792c2884a05887e812",
-        "revCount": 42,
+        "rev": "c0284dff69ca6282aee94d960a48224576bd54d7",
+        "revCount": 43,
         "type": "git",
         "url": "file:./flake-lake-model-wasm"
       },
