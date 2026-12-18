@@ -27,6 +27,14 @@
         docker = flake-lake-model.packages.${system}.docker;
       });
 
+      # `nix flake check`: native ctest (Release + Debug with runtime checks) and the site build,
+      # which runs the WASM engine, app and site test suites.
+      checks = eachSystem (system: {
+        model = flake-lake-model.checks.${system}.default;
+        model-debug = flake-lake-model.checks.${system}.debug;
+        site = flake-lake-model-wasm.packages.${system}.site;
+      });
+
       apps = eachSystem (system: {
         default = flake-lake-model-wasm.apps.${system}.default;
         site = flake-lake-model-wasm.apps.${system}.default;
@@ -45,6 +53,10 @@
             packages = [
               pkgs.gfortran
               pkgs.cmake
+              # WASM toolchain for `make build-wasm` (same as flake-lake-model-wasm's shell)
+              pkgs.lfortran
+              pkgs.llvmPackages.llvm
+              pkgs.llvmPackages.lld
               pkgs.nodejs
               pkgs.python3
               pkgs.python3Packages.uv
@@ -54,6 +66,8 @@
             ];
 
             shellHook = ''
+              # lfortran's setup hook exports FC=lfortran; the native build needs gfortran.
+              export FC=gfortran
               echo "=========================================================="
               echo " FLake Lake Model & WebAssembly Meta Workspace"
               echo "=========================================================="
@@ -62,11 +76,12 @@
               echo "   - flake-lake-model-wasm: WebAssembly runtime & web app"
               echo ""
               echo " Quick Commands:"
-              echo "   make test         - Run all Fortran and WASM test suites"
+              echo "   make test         - Check pins, run all Fortran and WASM test suites"
               echo "   make build        - Build Fortran CLI and WebAssembly site"
+              echo "   make build-wasm   - Recompile flake.wasm from flake-lake-model/src"
               echo "   make jupyterlite  - Build JupyterLite (Fortran & Python) lab"
               echo "   make serve        - Serve WebAssembly application (port 8000)"
-              echo "   make sync         - Update submodules to remote HEAD"
+              echo "   make sync         - Update submodules to remote HEAD (then: make lock)"
               echo "=========================================================="
             '';
           };

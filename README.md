@@ -19,7 +19,10 @@ flake-lake-project/ (Private Meta-Workspace)
 │   ├── ARCHITECTURE.md      - WebAssembly linear memory layout, pointers, data flows.
 │   ├── DEVELOPMENT.md       - Development workflows, compiling WASM, running tests.
 │   ├── CLIMATOLOGY.md       - Global Fourier harmonic climatology & AR(1) synoptic formulation.
-│   └── IGB_BENCHMARK.md     - Historical IGB Berlin CGI ground truth verification.
+│   ├── IGB_BENCHMARK.md     - IGB Berlin online FLake: provenance, known defects, benchmark results.
+│   └── PERPETUAL_ICE_ROOT_CAUSE.md - Perpetual-year ice overestimation report (with fix status).
+├── scripts/check-pins.sh    [Checks flake.lock and submodule pins agree]
+├── .github/workflows/ci.yml [CI: pin check + nix flake check]
 ├── flake-lake.code-workspace [Multi-root IDE workspace configuration]
 ├── flake.nix                [Hermetic Nix flake providing unified shells & build targets]
 └── Makefile                 [Convenient development shortcuts]
@@ -48,8 +51,11 @@ make build
 # Build the in-browser JupyterLite Lab (Fortran + Python kernels from emscripten-forge-4x)
 make jupyterlite
 
-# Run all test suites (Fortran CTest + Node.js WASM verification)
+# Run all test suites (pin check, Fortran CTest incl. reference comparison, WASM + site tests)
 make test
+
+# Recompile flake.wasm from flake-lake-model/src after a physics change
+make build-wasm
 
 # Build and test reproducible Docker container runtime via Nix
 make docker
@@ -58,8 +64,8 @@ make docker-test
 # Launch local development web server (http://localhost:8000)
 make serve
 
-# Update submodules to latest remote HEAD
-make sync
+# Update submodules to latest remote HEAD, then re-lock the flake inputs
+make sync && git add flake-lake-model flake-lake-model-wasm && make lock
 ```
 
 ---
@@ -85,4 +91,6 @@ For detailed technical references, consult the [docs/](./docs/) directory:
 - [Development Workflows & WASM Compilation](./docs/DEVELOPMENT.md)
 - [Planetary Harmonic Climatology Formulation](./docs/CLIMATOLOGY.md)
 - [Perpetual Ice Root Cause Report](./docs/PERPETUAL_ICE_ROOT_CAUSE.md)
-- [IGB Berlin Ground Truth Benchmark](./docs/IGB_BENCHMARK.md)
+- [IGB Berlin Online FLake: Benchmark & Known Defects](./docs/IGB_BENCHMARK.md)
+- Drift from the original FLake code and known core-model issues:
+  [`flake-lake-model/UPSTREAM_CHANGES.md`](./flake-lake-model/UPSTREAM_CHANGES.md)

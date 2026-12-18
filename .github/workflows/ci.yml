@@ -1,0 +1,37 @@
+name: Meta-project CI
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # .gitmodules uses SSH URLs for local pushing; the submodules are public, so fetch them
+      # anonymously over HTTPS in CI.
+      - name: Checkout submodules (recursive, HTTPS)
+        run: |
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          git submodule update --init --recursive
+
+      - name: Check that flake.lock and all submodule pins agree
+        run: bash ./scripts/check-pins.sh
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v30
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      # Native ctest (Release + Debug with runtime checks) and the WASM site build with its tests.
+      - name: nix flake check
+        run: nix flake check -L

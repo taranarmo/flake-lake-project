@@ -2,6 +2,20 @@
 
 _Date: 2026-11-11_
 
+## Status (2026-12-18)
+
+| Item | Status | Where |
+|---|---|---|
+| 1. Chart dates 61 days late | **Fixed.** Both the grid fit and the perpetual datasets use `lines[488:3408]` (Jan 1 – Dec 31 2006), and `runPerpetualYear` keeps the input's `dayOfYear`/`hourOfDay`/`timeStr` | `scripts/build_global_harmonic_grid.py:82`, `scripts/generate_perpetual_datasets.py:196`, `model/flake-engine.js` |
+| 2. No snow | **Mitigated.** The harmonic generator now estimates snowfall from cloud cover and air temperature. This is a heuristic, not observed precipitation. The IGB reference itself ran without snow (confirmed, see `IGB_BENCHMARK.md`) | `model/lib/climate.js` (`generateHarmonicPerpetualSeries`) |
+| 3. One cold year, coarse 5° grid, no land/sea or elevation handling | **Open.** Needs a multi-year climatology (e.g. ERA5 1991–2020) or at least a lapse-rate correction | — |
+| Unseeded noise | **Fixed.** Seeded `mulberry32` RNG | `model/lib/climate.js` |
+| Offline climatology phase hard-coded at day 105 | **Fixed.** Uses the fitted grid harmonics when available; the fallback peaks on day 205 (N) / 23 (S) | `model/lib/climate.js` (`generateSynopticClimateSeries`) |
+| Latitude ignored outside perpetual mode | **Fixed** (found in the 2026-12 review). All run modes set the Coriolis parameter from the lake latitude | `model/flake-engine.js` (`setLatitude`) |
+
+Line references below are from the original report and predate the split of `app.js` into
+`model/lib/*.js`.
+
 ## Symptom
 
 Custom-coordinate perpetual runs (Onego / Karelia, Kilpisjärvi, Berlin) all show an ice cap from roughly

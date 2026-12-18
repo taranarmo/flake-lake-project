@@ -1,13 +1,19 @@
-.PHONY: all build build-model build-wasm build-site build-jupyterlite jupyterlite test test-model test-wasm docker docker-stream docker-test serve sync clean
+.PHONY: all build build-model build-wasm build-site build-jupyterlite jupyterlite test test-model test-model-debug test-wasm check-pins lock docker docker-stream docker-test serve sync clean
 
 all: build test
 
 build: build-model build-site
 
+# Delegates to flake-lake-model's CMake wrapper (build dir: flake-lake-model/build).
 build-model:
 	@echo "=== Building FLake Fortran Model ==="
-	@cmake -S flake-lake-model -B flake-lake-model/build
-	@cmake --build flake-lake-model/build -j
+	@$(MAKE) --no-print-directory -C flake-lake-model build
+
+# Recompiles model/flake.wasm from *this* checkout of flake-lake-model/src (not the WASM repo's
+# nested submodule), so physics edits can be tried in the web app before committing them.
+build-wasm:
+	@echo "=== Building flake.wasm from flake-lake-model/src ==="
+	@cd flake-lake-model-wasm && FLAKE_SRC_DIR="$(CURDIR)/flake-lake-model/src" bash ./build.sh
 
 build-site:
 	@echo "=== Building FLake WebAssembly Site ==="
@@ -17,15 +23,31 @@ build-jupyterlite jupyterlite:
 	@echo "=== Building FLake JupyterLite Lab (Fortran & Python) ==="
 	@cd flake-lake-model-wasm && bash ./scripts/build_jupyterlite.sh
 
-test: test-model test-wasm
+test: check-pins test-model test-wasm
 
-test-model: build-model
+# CTest: example runs, reference comparison against examples/*/*.test, CLI input rejection.
+test-model:
 	@echo "=== Testing FLake Fortran Model (CTest) ==="
-	@ctest --test-dir flake-lake-model/build --output-on-failure
+	@$(MAKE) --no-print-directory -C flake-lake-model test
 
+# Same tests with -fcheck=all and FP traps.
+test-model-debug:
+	@$(MAKE) --no-print-directory -C flake-lake-model test-debug
+
+# Engine, app helpers, data integrity (node --test) and site build (Python unittest).
 test-wasm:
-	@echo "=== Testing FLake WebAssembly Runtime (Node.js) ==="
-	@cd flake-lake-model-wasm && node test_flake_wasm.js
+	@echo "=== Testing FLake WebAssembly Runtime & Site ==="
+	@$(MAKE) --no-print-directory -C flake-lake-model-wasm test
+
+# flake.lock and both levels of submodule pins must agree (see scripts/check-pins.sh).
+check-pins:
+	@bash ./scripts/check-pins.sh
+
+# Re-lock the submodule flake inputs to the commits currently checked out.
+# Commit inside the submodules first: a dirty submodule is locked as "-dirty" and fails check-pins.
+lock:
+	@nix flake update flake-lake-model flake-lake-model-wasm
+	@bash ./scripts/check-pins.sh
 
 docker:
 	@echo "=== Building FLake Docker Container via Nix ==="
@@ -38,19 +60,22 @@ docker-stream:
 
 docker-test: docker
 	@echo "=== Testing FLake Docker Container ==="
-	@docker run --rm flake:latest /opt/flake/examples/Heiligensee80-96/Heiligensee80-96.nml
+	@docker run --rm flake:latest /opt/flake/examples/Heiligensee80-96/Heiligensee80-96.nml /workspace/
 
 serve:
 	@echo "=== Serving FLake Web Application on http://localhost:8000 ==="
 	@cd flake-lake-model-wasm && uv run build_site.py && uv run python scripts/serve.py _site 8000
 
+# Moves the submodules to their remote HEADs. Afterwards: review, `git add` the submodules,
+# run `make lock`, and commit flake.lock together with the new pointers.
 sync:
 	@echo "=== Updating Submodules to Remote HEAD ==="
 	@git submodule update --remote --merge
 	@git status
+	@echo "Next: git add flake-lake-model flake-lake-model-wasm && make lock"
 
 clean:
 	@echo "=== Cleaning Build Artifacts ==="
-	@rm -rf flake-lake-model/build
+	@$(MAKE) --no-print-directory -C flake-lake-model clean
 	@rm -rf flake-lake-model-wasm/_site flake-lake-model-wasm/_jupyterlite
 	@rm -rf result result-*
