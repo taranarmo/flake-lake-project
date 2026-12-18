@@ -1,4 +1,4 @@
-.PHONY: all build build-model build-wasm build-site build-jupyterlite jupyterlite test test-model test-model-debug test-wasm test-parity check-pins lock docker docker-stream docker-test serve sync clean
+.PHONY: all build build-model build-wasm build-site build-jupyterlite jupyterlite test test-model test-model-debug test-wasm test-parity check-pins lock validate validate-fetch docker docker-stream docker-test serve sync clean
 
 all: build test
 
@@ -43,6 +43,15 @@ test-wasm:
 # (tests/parity/parity.js). Part of `nix flake check`.
 test-parity:
 	@nix build --no-link -L .#checks.$$(nix eval --impure --raw --expr builtins.currentSystem).parity
+
+# Validation against lake observations (needs network for ERA5; cached in validation/.cache).
+# Regenerates docs/VALIDATION.md and validation/results/summary.json. See docs/VALIDATION.md.
+validate:
+	@node validation/validate.js
+
+# Re-download the observation subsets in validation/data/ (ESA Lakes_cci, NSIDC LIAG).
+validate-fetch:
+	@python3 -I validation/fetch_observations.py
 
 # flake.lock and both levels of submodule pins must agree (see scripts/check-pins.sh).
 check-pins:

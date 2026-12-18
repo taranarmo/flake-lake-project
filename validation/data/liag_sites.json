@@ -1,0 +1,20 @@
+[
+ {
+  "lake": "stechlin",
+  "code": "RA3",
+  "name": "STECHLINSEE",
+  "station": [
+   53.16,
+   13.03
+  ]
+ },
+ {
+  "lake": "baikal",
+  "code": "NG1",
+  "name": "LAKE BAIKAL",
+  "station": [
+   51.85,
+   104.87
+  ]
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "lake": "mueggelsee",
+  "cci_id": 300165102,
+  "pixel": [
+   52.4375,
+   13.6458
+  ],
+  "shore_km": 1.2,
+  "box_px": 9,
+  "obs_days": 412
+ },
+ {
+  "lake": "geneva",
+  "cci_id": 327,
+  "pixel": [
+   46.4542,
+   6.5542
+  ],
+  "shore_km": 6.1,
+  "box_px": 9,
+  "obs_days": 863
+ },
+ {
+  "lake": "constance",
+  "cci_id": 352,
+  "pixel": [
+   47.5458,
+   9.5042
+  ],
+  "shore_km": 5.9,
+  "box_px": 9,
+  "obs_days": 674
+ },
+ {
+  "lake": "tahoe",
+  "cci_id": 380,
+  "pixel": [
+   39.1208,
+   -120.0542
+  ],
+  "shore_km": 8.1,
+  "box_px": 9,
+  "obs_days": 1242
+ },
+ {
+  "lake": "balaton",
+  "cci_id": 310,
+  "pixel": [
+   46.9792,
+   18.0708
+  ],
+  "shore_km": 5.9,
+  "box_px": 9,
+  "obs_days": 854
+ },
+ {
+  "lake": "ladoga",
+  "cci_id": 16,
+  "pixel": [
+   60.7542,
+   31.6625
+  ],
+  "shore_km": 56.2,
+  "box_px": 9,
+  "obs_days": 562
+ },
+ {
+  "lake": "baikal",
+  "cci_id": 8,
+  "pixel": [
+   54.1708,
+   108.9708
+  ],
+  "shore_km": 33.5,
+  "box_px": 9,
+  "obs_days": 421
+ },
+ {
+  "lake": "superior",
+  "cci_id": 2,
+  "pixel": [
+   47.9625,
+   -87.0458
+  ],
+  "shore_km": 73.4,
+  "box_px": 9,
+  "obs_days": 552
+ },
+ {
+  "lake": "victoria",
+  "cci_id": 3,
+  "pixel": [
+   -0.8958,
+   33.1292
+  ],
+  "shore_km": 83.9,
+  "box_px": 9,
+  "obs_days": 382
+ }
+]

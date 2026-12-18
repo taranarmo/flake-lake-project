@@ -29,3 +29,6 @@ __pycache__/
 *.swp
 *~
 .DS_Store
+
+# Validation: cached ERA5 forcing (re-downloadable)
+validation/.cache/

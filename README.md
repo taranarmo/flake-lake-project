@@ -20,8 +20,11 @@ flake-lake-project/ (Private Meta-Workspace)
 │   ├── DEVELOPMENT.md       - Development workflows, compiling WASM, running tests.
 │   ├── CLIMATOLOGY.md       - Global Fourier harmonic climatology & AR(1) synoptic formulation.
 │   ├── IGB_BENCHMARK.md     - IGB Berlin online FLake: provenance, known defects, benchmark results.
+│   ├── VALIDATION.md        - Model vs satellite lake temperature and ice observations (generated).
 │   └── PERPETUAL_ICE_ROOT_CAUSE.md - Perpetual-year ice overestimation report (with fix status).
 ├── scripts/check-pins.sh    [Checks flake.lock and submodule pins agree]
+├── validation/              [Observation subsets + scripts behind docs/VALIDATION.md]
+├── tests/parity/            [Native-vs-WASM parity test]
 ├── .github/workflows/ci.yml [CI: pin check + nix flake check]
 ├── flake-lake.code-workspace [Multi-root IDE workspace configuration]
 ├── flake.nix                [Hermetic Nix flake providing unified shells & build targets]
@@ -92,5 +95,6 @@ For detailed technical references, consult the [docs/](./docs/) directory:
 - [Planetary Harmonic Climatology Formulation](./docs/CLIMATOLOGY.md)
 - [Perpetual Ice Root Cause Report](./docs/PERPETUAL_ICE_ROOT_CAUSE.md)
 - [IGB Berlin Online FLake: Benchmark & Known Defects](./docs/IGB_BENCHMARK.md)
+- [Validation Against Lake Observations](./docs/VALIDATION.md) (ESA Lakes_cci surface temperature, NSIDC ice dates; `make validate`)
 - Drift from the original FLake code and known core-model issues:
   [`flake-lake-model/UPSTREAM_CHANGES.md`](./flake-lake-model/UPSTREAM_CHANGES.md)

@@ -1,0 +1,631 @@
+{
+ "generated": "2026-12-18",
+ "results": [
+  {
+   "lake": "mueggelsee",
+   "name": "Müggelsee",
+   "source": "ESA Lakes_cci L4 v1.0",
+   "pixel": [
+    52.4375,
+    13.6458
+   ],
+   "shoreKm": 1.2,
+   "depth": 4.9,
+   "fetch": 2500,
+   "clarity": 1.2,
+   "period": "2020-2023",
+   "era5FilledValues": 0,
+   "lswt": {
+    "n": 301,
+    "biasC": -0.36,
+    "rmseC": 1.22,
+    "r": 0.988,
+    "summerModelC": 21.2,
+    "summerObsC": 21.9,
+    "maxModelC": 26.3,
+    "maxObsC": 26.7
+   },
+   "ice": {
+    "seasons": [
+     {
+      "season": "2019-20",
+      "obsOn": null,
+      "obsOff": null,
+      "modelOn": "2020-01-01",
+      "modelOff": "2020-01-12",
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2020-21",
+      "obsOn": "2021-02-06",
+      "obsOff": "2021-02-24",
+      "modelOn": "2021-02-08",
+      "modelOff": "2021-02-23",
+      "dOn": 2,
+      "dOff": -1
+     },
+     {
+      "season": "2021-22",
+      "obsOn": null,
+      "obsOff": null,
+      "modelOn": "2021-12-25",
+      "modelOff": "2022-01-16",
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2022-23",
+      "obsOn": null,
+      "obsOff": null,
+      "modelOn": "2022-12-17",
+      "modelOff": "2022-12-26",
+      "dOn": null,
+      "dOff": null
+     }
+    ],
+    "obsIceSeasons": 1,
+    "modelIceSeasons": 4,
+    "meanIceOnDiffDays": 2,
+    "meanIceOffDiffDays": -1
+   }
+  },
+  {
+   "lake": "geneva",
+   "name": "Lake Geneva / Lac Léman",
+   "source": "ESA Lakes_cci L4 v1.0",
+   "pixel": [
+    46.4542,
+    6.5542
+   ],
+   "shoreKm": 6.1,
+   "depth": 40,
+   "fetch": 15000,
+   "clarity": 0.4,
+   "period": "2020-2023",
+   "era5FilledValues": 0,
+   "lswt": {
+    "n": 677,
+    "biasC": 1.32,
+    "rmseC": 2.17,
+    "r": 0.97,
+    "summerModelC": 23.7,
+    "summerObsC": 21.6,
+    "maxModelC": 26.5,
+    "maxObsC": 25.8
+   },
+   "ice": {
+    "seasons": [],
+    "obsIceSeasons": 0,
+    "modelIceSeasons": 0,
+    "meanIceOnDiffDays": null,
+    "meanIceOffDiffDays": null
+   }
+  },
+  {
+   "lake": "constance",
+   "name": "Lake Constance / Bodensee",
+   "source": "ESA Lakes_cci L4 v1.0",
+   "pixel": [
+    47.5458,
+    9.5042
+   ],
+   "shoreKm": 5.9,
+   "depth": 45,
+   "fetch": 15000,
+   "clarity": 0.5,
+   "period": "2020-2023",
+   "era5FilledValues": 0,
+   "lswt": {
+    "n": 536,
+    "biasC": 1.6,
+    "rmseC": 2.72,
+    "r": 0.946,
+    "summerModelC": 23,
+    "summerObsC": 21,
+    "maxModelC": 26.4,
+    "maxObsC": 25.5
+   },
+   "ice": {
+    "seasons": [],
+    "obsIceSeasons": 0,
+    "modelIceSeasons": 0,
+    "meanIceOnDiffDays": null,
+    "meanIceOffDiffDays": null
+   }
+  },
+  {
+   "lake": "tahoe",
+   "name": "Lake Tahoe",
+   "source": "ESA Lakes_cci L4 v1.0",
+   "pixel": [
+    39.1208,
+    -120.0542
+   ],
+   "shoreKm": 8.1,
+   "depth": 50,
+   "fetch": 18000,
+   "clarity": 0.15,
+   "period": "2020-2023",
+   "era5FilledValues": 0,
+   "lswt": {
+    "n": 1004,
+    "biasC": 2.83,
+    "rmseC": 3.16,
+    "r": 0.971,
+    "summerModelC": 21.2,
+    "summerObsC": 19.2,
+    "maxModelC": 23.1,
+    "maxObsC": 22.7
+   },
+   "ice": {
+    "seasons": [],
+    "obsIceSeasons": 0,
+    "modelIceSeasons": 0,
+    "meanIceOnDiffDays": null,
+    "meanIceOffDiffDays": null
+   }
+  },
+  {
+   "lake": "balaton",
+   "name": "Lake Balaton",
+   "source": "ESA Lakes_cci L4 v1.0",
+   "pixel": [
+    46.9792,
+    18.0708
+   ],
+   "shoreKm": 5.9,
+   "depth": 3.2,
+   "fetch": 12000,
+   "clarity": 1.8,
+   "period": "2020-2023",
+   "era5FilledValues": 0,
+   "lswt": {
+    "n": 676,
+    "biasC": 1.23,
+    "rmseC": 1.69,
+    "r": 0.991,
+    "summerModelC": 24.2,
+    "summerObsC": 23.3,
+    "maxModelC": 29.9,
+    "maxObsC": 27.9
+   },
+   "ice": {
+    "seasons": [],
+    "obsIceSeasons": 0,
+    "modelIceSeasons": 0,
+    "meanIceOnDiffDays": null,
+    "meanIceOffDiffDays": null
+   }
+  },
+  {
+   "lake": "ladoga",
+   "name": "Lake Ladoga",
+   "source": "ESA Lakes_cci L4 v1.0",
+   "pixel": [
+    60.7542,
+    31.6625
+   ],
+   "shoreKm": 56.2,
+   "depth": 51,
+   "fetch": 30000,
+   "clarity": 0.6,
+   "period": "2020-2023",
+   "era5FilledValues": 0,
+   "lswt": {
+    "n": 411,
+    "biasC": 1.23,
+    "rmseC": 2.35,
+    "r": 0.952,
+    "summerModelC": 16.1,
+    "summerObsC": 15.7,
+    "maxModelC": 20.4,
+    "maxObsC": 20.5
+   },
+   "ice": {
+    "seasons": [
+     {
+      "season": "2020-21",
+      "obsOn": "2021-02-09",
+      "obsOff": "2021-04-29",
+      "modelOn": "2021-02-08",
+      "modelOff": "2021-04-01",
+      "dOn": -1,
+      "dOff": -28
+     },
+     {
+      "season": "2021-22",
+      "obsOn": "2022-01-26",
+      "obsOff": "2022-04-27",
+      "modelOn": "2022-01-08",
+      "modelOff": "2022-04-04",
+      "dOn": -18,
+      "dOff": -23
+     },
+     {
+      "season": "2022-23",
+      "obsOn": "2023-03-07",
+      "obsOff": "2023-04-03",
+      "modelOn": "2023-01-23",
+      "modelOff": "2023-03-31",
+      "dOn": -43,
+      "dOff": -3
+     }
+    ],
+    "obsIceSeasons": 3,
+    "modelIceSeasons": 3,
+    "meanIceOnDiffDays": -20.7,
+    "meanIceOffDiffDays": -18
+   }
+  },
+  {
+   "lake": "baikal",
+   "name": "Lake Baikal",
+   "source": "ESA Lakes_cci L4 v1.0",
+   "pixel": [
+    54.1708,
+    108.9708
+   ],
+   "shoreKm": 33.5,
+   "depth": 744,
+   "fetch": 25000,
+   "clarity": 0.2,
+   "period": "2020-2023",
+   "era5FilledValues": 0,
+   "lswt": {
+    "n": 323,
+    "biasC": -6.21,
+    "rmseC": 7.68,
+    "r": 0.381,
+    "summerModelC": 1.2,
+    "summerObsC": 11.5,
+    "maxModelC": 1.7,
+    "maxObsC": 17.2
+   },
+   "ice": {
+    "seasons": [
+     {
+      "season": "2020-21",
+      "obsOn": "2021-01-05",
+      "obsOff": "2021-05-29",
+      "modelOn": "2021-02-21",
+      "modelOff": "2021-04-21",
+      "dOn": 47,
+      "dOff": -38
+     },
+     {
+      "season": "2021-22",
+      "obsOn": "2022-01-07",
+      "obsOff": "2022-05-19",
+      "modelOn": "2022-03-05",
+      "modelOff": "2022-04-18",
+      "dOn": 57,
+      "dOff": -31
+     },
+     {
+      "season": "2022-23",
+      "obsOn": "2022-12-24",
+      "obsOff": "2023-05-25",
+      "modelOn": "2023-02-10",
+      "modelOff": "2023-05-05",
+      "dOn": 48,
+      "dOff": -20
+     }
+    ],
+    "obsIceSeasons": 3,
+    "modelIceSeasons": 3,
+    "meanIceOnDiffDays": 50.7,
+    "meanIceOffDiffDays": -29.7
+   }
+  },
+  {
+   "lake": "superior",
+   "name": "Lake Superior",
+   "source": "ESA Lakes_cci L4 v1.0",
+   "pixel": [
+    47.9625,
+    -87.0458
+   ],
+   "shoreKm": 73.4,
+   "depth": 50,
+   "fetch": 35000,
+   "clarity": 0.25,
+   "period": "2020-2023",
+   "era5FilledValues": 0,
+   "lswt": {
+    "n": 373,
+    "biasC": 1.84,
+    "rmseC": 2.42,
+    "r": 0.948,
+    "summerModelC": 13.4,
+    "summerObsC": 11.4,
+    "maxModelC": 18.5,
+    "maxObsC": 16.9
+   },
+   "ice": {
+    "seasons": [
+     {
+      "season": "2019-20",
+      "obsOn": null,
+      "obsOff": null,
+      "modelOn": "2020-01-14",
+      "modelOff": "2020-03-27",
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2020-21",
+      "obsOn": null,
+      "obsOff": null,
+      "modelOn": "2021-01-24",
+      "modelOff": "2021-03-20",
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2021-22",
+      "obsOn": null,
+      "obsOff": null,
+      "modelOn": "2022-01-15",
+      "modelOff": "2022-04-04",
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2022-23",
+      "obsOn": null,
+      "obsOff": null,
+      "modelOn": "2023-01-29",
+      "modelOff": "2023-03-31",
+      "dOn": null,
+      "dOff": null
+     }
+    ],
+    "obsIceSeasons": 0,
+    "modelIceSeasons": 4,
+    "meanIceOnDiffDays": null,
+    "meanIceOffDiffDays": null
+   }
+  },
+  {
+   "lake": "victoria",
+   "name": "Lake Victoria",
+   "source": "ESA Lakes_cci L4 v1.0",
+   "pixel": [
+    -0.8958,
+    33.1292
+   ],
+   "shoreKm": 83.9,
+   "depth": 40,
+   "fetch": 30000,
+   "clarity": 1,
+   "period": "2020-2023",
+   "era5FilledValues": 0,
+   "lswt": {
+    "n": 297,
+    "biasC": -4.13,
+    "rmseC": 4.19,
+    "r": 0.687,
+    "summerModelC": 19.6,
+    "summerObsC": 24.3,
+    "maxModelC": 22.6,
+    "maxObsC": 26
+   },
+   "ice": {
+    "seasons": [],
+    "obsIceSeasons": 0,
+    "modelIceSeasons": 0,
+    "meanIceOnDiffDays": null,
+    "meanIceOffDiffDays": null
+   }
+  },
+  {
+   "lake": "stechlin_ice",
+   "name": "Stechlinsee (STECHLINSEE)",
+   "source": "NSIDC G01377 (LIAG)",
+   "pixel": [
+    53.16,
+    13.03
+   ],
+   "depth": 22.8,
+   "fetch": 4000,
+   "clarity": 0.3,
+   "period": "2008-2017",
+   "era5FilledValues": 0,
+   "lswt": null,
+   "ice": {
+    "seasons": [
+     {
+      "season": "2008-09",
+      "obsOn": "2009-01-05",
+      "obsOff": "2009-03-03",
+      "modelOn": "2009-01-27",
+      "modelOff": "2009-02-06",
+      "dOn": 22,
+      "dOff": -25
+     },
+     {
+      "season": "2009-10",
+      "obsOn": "2009-12-21",
+      "obsOff": "2010-03-25",
+      "modelOn": "2010-01-26",
+      "modelOff": "2010-03-11",
+      "dOn": 36,
+      "dOff": -14
+     },
+     {
+      "season": "2010-11",
+      "obsOn": "2010-12-20",
+      "obsOff": "2011-03-18",
+      "modelOn": "2011-01-29",
+      "modelOff": "2011-03-09",
+      "dOn": 40,
+      "dOff": -9
+     },
+     {
+      "season": "2011-12",
+      "obsOn": "2012-01-27",
+      "obsOff": "2012-03-08",
+      "modelOn": "2012-02-10",
+      "modelOff": "2012-02-19",
+      "dOn": 14,
+      "dOff": -18
+     },
+     {
+      "season": "2012-13",
+      "obsOn": "2013-01-25",
+      "obsOff": "2013-04-04",
+      "modelOn": "2013-01-24",
+      "modelOff": "2013-01-31",
+      "dOn": -1,
+      "dOff": -63
+     },
+     {
+      "season": "2013-14",
+      "obsOn": "2014-01-22",
+      "obsOff": "2014-02-27",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2014-15",
+      "obsOn": "2015-01-21",
+      "obsOff": "2015-02-25",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2015-16",
+      "obsOn": "2016-01-06",
+      "obsOff": "2016-02-18",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2016-17",
+      "obsOn": "2017-01-05",
+      "obsOff": "2017-03-03",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     }
+    ],
+    "obsIceSeasons": 9,
+    "modelIceSeasons": 5,
+    "meanIceOnDiffDays": 22.2,
+    "meanIceOffDiffDays": -25.8
+   }
+  },
+  {
+   "lake": "baikal_ice",
+   "name": "Lake Baikal (LAKE BAIKAL)",
+   "source": "NSIDC G01377 (LIAG)",
+   "pixel": [
+    51.85,
+    104.87
+   ],
+   "depth": 744,
+   "fetch": 25000,
+   "clarity": 0.2,
+   "period": "2008-2017",
+   "era5FilledValues": 0,
+   "lswt": null,
+   "ice": {
+    "seasons": [
+     {
+      "season": "2008-09",
+      "obsOn": "2009-01-26",
+      "obsOff": "2009-05-03",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2009-10",
+      "obsOn": "2010-01-04",
+      "obsOff": "2010-05-28",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2010-11",
+      "obsOn": "2011-01-10",
+      "obsOff": "2011-04-30",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2011-12",
+      "obsOn": "2012-01-23",
+      "obsOff": "2012-05-11",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2012-13",
+      "obsOn": "2013-01-03",
+      "obsOff": "2013-05-17",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2013-14",
+      "obsOn": "2014-02-02",
+      "obsOff": "2014-04-22",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2014-15",
+      "obsOn": "2015-02-14",
+      "obsOff": "2015-04-17",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2015-16",
+      "obsOn": "2016-01-21",
+      "obsOff": "2016-04-20",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     },
+     {
+      "season": "2016-17",
+      "obsOn": "2017-01-20",
+      "obsOff": "2017-04-17",
+      "modelOn": null,
+      "modelOff": null,
+      "dOn": null,
+      "dOff": null
+     }
+    ],
+    "obsIceSeasons": 9,
+    "modelIceSeasons": 0,
+    "meanIceOnDiffDays": null,
+    "meanIceOffDiffDays": null
+   }
+  }
+ ]
+}
