@@ -27,13 +27,30 @@
         docker = flake-lake-model.packages.${system}.docker;
       });
 
-      # `nix flake check`: native ctest (Release + Debug with runtime checks) and the site build,
-      # which runs the WASM engine, app and site test suites.
-      checks = eachSystem (system: {
-        model = flake-lake-model.checks.${system}.default;
-        model-debug = flake-lake-model.checks.${system}.debug;
-        site = flake-lake-model-wasm.packages.${system}.site;
-      });
+      # `nix flake check`: native ctest (Release + Debug with runtime checks), the site build
+      # (which runs the WASM engine, app and site test suites) and native-vs-WASM parity.
+      checks = eachSystem (system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+        in {
+          model = flake-lake-model.checks.${system}.default;
+          model-debug = flake-lake-model.checks.${system}.debug;
+          site = flake-lake-model-wasm.packages.${system}.site;
+
+          # The freshly built flake.wasm (LFortran) must reproduce the freshly built native CLI
+          # (gfortran) on every example, up to the CLI's 5-significant-digit output rounding.
+          parity = pkgs.runCommand "flake-native-wasm-parity" { nativeBuildInputs = [ pkgs.nodejs ]; } ''
+            for ex in Heiligensee80-96 Mueggelsee80-96 Stechlin94-98; do
+              node ${./tests/parity/parity.js} \
+                --cli ${flake-lake-model.packages.${system}.default}/bin/flake \
+                --wasm ${flake-lake-model-wasm.packages.${system}.wasm}/flake.wasm \
+                --engine ${flake-lake-model-wasm}/model/flake-engine.js \
+                --nml ${flake-lake-model}/examples/$ex/$ex.nml \
+                --out "$TMPDIR"
+            done
+            touch $out
+          '';
+        });
 
       apps = eachSystem (system: {
         default = flake-lake-model-wasm.apps.${system}.default;

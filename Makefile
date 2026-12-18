@@ -1,4 +1,4 @@
-.PHONY: all build build-model build-wasm build-site build-jupyterlite jupyterlite test test-model test-model-debug test-wasm check-pins lock docker docker-stream docker-test serve sync clean
+.PHONY: all build build-model build-wasm build-site build-jupyterlite jupyterlite test test-model test-model-debug test-wasm test-parity check-pins lock docker docker-stream docker-test serve sync clean
 
 all: build test
 
@@ -38,6 +38,11 @@ test-model-debug:
 test-wasm:
 	@echo "=== Testing FLake WebAssembly Runtime & Site ==="
 	@$(MAKE) --no-print-directory -C flake-lake-model-wasm test
+
+# Native CLI vs flake.wasm on every example, both built by Nix from the pinned sources
+# (tests/parity/parity.js). Part of `nix flake check`.
+test-parity:
+	@nix build --no-link -L .#checks.$$(nix eval --impure --raw --expr builtins.currentSystem).parity
 
 # flake.lock and both levels of submodule pins must agree (see scripts/check-pins.sh).
 check-pins:

@@ -40,7 +40,12 @@ Executes:
    integrity, IGB run `01460140` from the committed fixture) and the Python site-build tests.
 
 `nix flake check` runs the same suites hermetically, and is what CI runs
-(`.github/workflows/ci.yml`).
+(`.github/workflows/ci.yml`). It also runs the **native-vs-WASM parity test**
+(`make test-parity`, `tests/parity/parity.js`): every example goes through the gfortran CLI and
+through `flake.wasm` built by LFortran from the same sources, driven with the CLI's exact time
+loop. The two must agree up to the CLI's 5-significant-digit output rounding (they currently
+agree to the last printed digit over all 6,210 steps). A failure points at a compiler or binding
+problem, e.g. after an LFortran upgrade, not at the physics.
 
 ### Serving the Local Web Application
 ```bash
