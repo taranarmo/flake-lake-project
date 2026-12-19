@@ -6,9 +6,9 @@ code compares. _Last revised: 2026-12-18._
 
 ## 1. Provenance
 
-The setup archive (`https://nimbus.igb-berlin.de/index.php/s/gztFF7DfNryYSSs`; a local copy is
-symlinked as `flake-lake-model-wasm/igb-flake-setup/`, which is gitignored) is a Windows Apache +
-Perl CGI installation:
+The setup archive was shared privately by IGB for verifying these results and is not
+redistributed here. A local copy, if you have one, goes in `flake-lake-model-wasm/igb-flake-setup/`
+(gitignored). It is a Windows Apache + Perl CGI installation:
 
 | Component | What it is |
 |---|---|
