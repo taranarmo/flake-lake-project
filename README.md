@@ -9,7 +9,7 @@ A unified meta-workspace containing the complete development context, source rep
 This meta-project coordinates two core git submodules:
 
 ```
-flake-lake-project/ (Private Meta-Workspace)
+flake-lake-project/ (Meta-Workspace)
 ├── flake-lake-model/        [Git Submodule: taranarmo/flake-lake-model]
 │   └── Modernized Fortran 90 core physics library, CMake build system, C ABI interfaces, and CLI.
 ├── flake-lake-model-wasm/   [Git Submodule: taranarmo/flake-lake-model-wasm]
@@ -98,3 +98,11 @@ For detailed technical references, consult the [docs/](./docs/) directory:
 - [Validation Against Lake Observations](./docs/VALIDATION.md) (ESA Lakes_cci surface temperature, NSIDC ice dates; `make validate`)
 - Drift from the original FLake code and known core-model issues:
   [`flake-lake-model/UPSTREAM_CHANGES.md`](./flake-lake-model/UPSTREAM_CHANGES.md)
+
+---
+
+## License
+
+MIT, see [LICENSE](./LICENSE). The submodules carry their own licenses, and the observation
+subsets in `validation/data/` remain under their providers' terms (attribution in
+[docs/VALIDATION.md](./docs/VALIDATION.md)).
