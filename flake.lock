@@ -10,15 +10,15 @@
       "locked": {
         "lastModified": 1797694954,
         "narHash": "sha256-Ak8/PibGBZSDbS9dWW0syRt6Q/oW1q+PznFowtPeJuE=",
-        "ref": "refs/heads/master",
+        "owner": "taranarmo",
+        "repo": "flake-lake-model",
         "rev": "4215a3e6c8d425db7856b74c5fa64ea05b82d7da",
-        "revCount": 27,
-        "type": "git",
-        "url": "file:./flake-lake-model"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:./flake-lake-model"
+        "owner": "taranarmo",
+        "repo": "flake-lake-model",
+        "type": "github"
       }
     },
     "flake-lake-model-wasm": {
@@ -34,15 +34,15 @@
       "locked": {
         "lastModified": 1797694954,
         "narHash": "sha256-v+ErY2LFrXH6rITHVInPduGQlZhAzY5fSMom5Boa7vM=",
-        "ref": "refs/heads/master",
+        "owner": "taranarmo",
+        "repo": "flake-lake-model-wasm",
         "rev": "7ce0fde1d1dd17a05cdd98faa0c4ed2486392a53",
-        "revCount": 64,
-        "type": "git",
-        "url": "file:./flake-lake-model-wasm"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:./flake-lake-model-wasm"
+        "owner": "taranarmo",
+        "repo": "flake-lake-model-wasm",
+        "type": "github"
       }
     },
     "flake-utils": {

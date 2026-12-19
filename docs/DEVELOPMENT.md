@@ -2,15 +2,19 @@
 
 ## 1. Quickstart & Environment
 
-Enter the hermetic Nix development shell from the root of `flake-lake-project`:
+This meta-repository pins `taranarmo/flake-lake-model` and `taranarmo/flake-lake-model-wasm`
+solely in [`flake.lock`](../flake.lock) (no git submodules). Enter the hermetic Nix development
+shell from the root of `flake-lake-project`:
 
 ```bash
 nix develop
 ```
 
-This ensures all required toolchains are available:
+This provides all required toolchains and sets `FLAKE_WASM_MODEL_DIR` to the pinned
+`flake-lake-model-wasm/model` directory in the Nix store:
 - **GFortran & CMake**: For native Fortran compilation and CTest.
-- **Node.js**: For running WASM test suites and JavaScript engine verification.
+- **LFortran, LLVM, & LLD**: For compiling `flake.wasm`.
+- **Node.js**: For running WASM test suites, parity checks, and validation.
 - **Python 3 & UV**: For running static site generator and data synthesis scripts.
 - **Git & GitHub CLI (gh)**: For multi-repo version control.
 
@@ -18,94 +22,110 @@ This ensures all required toolchains are available:
 
 ## 2. Common Development Tasks
 
-### Building the Entire Suite
+### Building the Suite
 ```bash
-make build
+make build          # builds .#model and .#site from flake.lock
+make build-wasm     # builds .#wasm (flake.wasm + wasm-base64.js)
+make jupyterlite    # runs .#jupyterlite
 ```
-Builds the Fortran CLI model (`flake-lake-model/build`) and compiles the static website (`flake-lake-model-wasm/_site`).
 
 ### Running Full Test Suites
 ```bash
 make test
 ```
-Executes:
-1. `scripts/check-pins.sh`: `flake.lock` and the submodule pointers must name the same commits.
-2. `make -C flake-lake-model test` (CTest): the three example runs, a comparison of each against
-   the IGB reference output `examples/*/*.test` (`test/compare_reference.py`; see
-   [IGB_BENCHMARK.md](IGB_BENCHMARK.md) for what the tolerances mean), and two tests that the CLI
-   rejects a misspelled or invalid namelist. Outputs go to the build directory, not `examples/`.
-   `make test-model-debug` runs the same with `-fcheck=all` and floating-point traps.
-3. `make -C flake-lake-model-wasm test`: `node --test tests/*.test.js` (engine, app helpers, data
-   integrity, IGB run `01460140` from the committed fixture) and the Python site-build tests.
+Runs `nix flake check -L`, which executes hermetically against the commits pinned in `flake.lock`
+(and is what CI runs in `.github/workflows/ci.yml`):
+1. `model` / `model-debug` (CTest, Release and Debug with `-fcheck=all` and floating-point traps):
+   the three example runs, reference comparison against `examples/*/*.test`
+   (`test/compare_reference.py`; see [IGB_BENCHMARK.md](IGB_BENCHMARK.md)), C API smoke test, Python
+   binding tests, and CLI input-rejection checks.
+2. `site`: builds the static website while running `node --test tests/*.test.js` (engine, app
+   helpers, data integrity, IGB run `01460140` fixture) and the Python site-build tests.
+3. `parity` (`make test-parity`, `tests/parity/parity.js`): every example goes through the gfortran
+   CLI and through `flake.wasm` built by LFortran from the same sources, driven with the CLI's
+   exact time loop. The two must agree up to the CLI's 5-significant-digit output rounding (they
+   currently agree to the last printed digit over all 6,210 steps). A failure points at a compiler
+   or binding problem, e.g. after an LFortran upgrade, not at the physics.
 
-`nix flake check` runs the same suites hermetically, and is what CI runs
-(`.github/workflows/ci.yml`). It also runs the **native-vs-WASM parity test**
-(`make test-parity`, `tests/parity/parity.js`): every example goes through the gfortran CLI and
-through `flake.wasm` built by LFortran from the same sources, driven with the CLI's exact time
-loop. The two must agree up to the CLI's 5-significant-digit output rounding (they currently
-agree to the last printed digit over all 6,210 steps). A failure points at a compiler or binding
-problem, e.g. after an LFortran upgrade, not at the physics.
+Individual check targets are also available: `make test-model`, `make test-model-debug`,
+`make test-wasm`, and `make test-parity`.
+
+### Running Observational Validation
+```bash
+make validate         # runs validation/validate.js using flake.lock's model/ (or $FLAKE_WASM_MODEL_DIR)
+make validate-fetch   # re-downloads ESA Lakes_cci and NSIDC LIAG subsets into validation/data/
+```
+`validation/validate.js` resolves `model/` in this order:
+1. `--model-dir <path>` CLI flag
+2. `FLAKE_WASM_MODEL_DIR` environment variable (set automatically by `nix run .#validate` and `nix develop`)
+3. Sibling checkout `../flake-lake-model-wasm/model`
+4. Local `flake-lake-model-wasm/model`
 
 ### Serving the Local Web Application
 ```bash
 make serve
 ```
-Serves the application locally at `http://localhost:8000`.
+Serves the pinned site build locally at `http://localhost:8000`.
 
 ---
 
-## 3. Recompiling WebAssembly from Fortran Sources
+## 3. Local Cross-Repo Development (Sibling Checkouts)
 
-When modifying physics in `flake-lake-model/src/`:
+To edit and test uncommitted changes in `flake-lake-model` and `flake-lake-model-wasm`, clone them
+as sibling directories next to `flake-lake-project` (which matches `flake-lake.code-workspace`):
 
-1. Enter the WebAssembly Nix development shell (contains `lfortran`, `llc`, and `wasm-ld`):
-   ```bash
-   nix develop ./flake-lake-model-wasm
-   ```
-2. Run the build script. From the meta-project root, `make build-wasm` compiles this checkout's
-   `flake-lake-model/src`; inside the WASM repo on its own, `./build.sh` downloads the commit its
-   `flake.lock` pins (override with `FLAKE_SRC_DIR=...`). Intermediates go to a temporary
-   directory, so nothing is written into any source tree:
-   ```bash
-   make build-wasm
-   ```
-   Under the hood, this pipeline executes:
-   - Module pre-compilation (`lfortran -c` on `data_parameters.f90`, `flake_derivedtypes.f90`, `flake_parameters.f90`, `flake_configure.f90`, `flake_albedo_ref.f90`, `flake_paramoptic_ref.f90`, `flake.f90`, `SfcFlx.f90`)
-   - LLVM IR generation: `lfortran --show-llvm -c src_flake_interface_1D.f90 > flake.ll`
-   - WASM object compilation: `llc -march=wasm32 -filetype=obj flake.ll -o flake.o`
-   - WebAssembly linking: `wasm-ld --no-entry --export-all --import-undefined flake.o -o flake.wasm`
-   - Embedded Base64 generation into `wasm-base64.js` (`(typeof window !== "undefined" ? window : globalThis).FLAKE_WASM_BASE64 = ...`)
-   - Writes `flake.wasm` and `wasm-base64.js` into `model/` (the only copy; the web simulator's
-     sources all live in `flake-lake-model-wasm/model/`)
-3. Run tests to confirm zero regressions:
-   ```bash
-   make test-wasm
-   ```
-4. Record any change to `flake-lake-model/src/` in `flake-lake-model/UPSTREAM_CHANGES.md` (the
-   log of drift from the original FLake code), then commit `model/flake.wasm` and
-   `model/wasm-base64.js` together with the new submodule pointer.
-
----
-
-## 4. Git Submodule Synchronization
-
-To move both submodules to their latest remote master:
 ```bash
-make sync        # submodule update --remote, git add, re-lock flake.lock, check pins
-git commit -m "chore: update submodules" flake-lake-model flake-lake-model-wasm flake.lock
+cd ..
+git clone git@github.com:taranarmo/flake-lake-model.git
+git clone git@github.com:taranarmo/flake-lake-model-wasm.git
 ```
-The weekly *submodule and Nix input update* workflow does the same (plus nixpkgs), runs
-`nix flake check`, and pushes to master only when everything passes; trigger it immediately with
-`gh workflow run flake-update.yml -R taranarmo/flake-lake-project`.
 
-There are two pins of each submodule here, and `make check-pins` (also part of `make test` and
-CI) fails if they disagree:
+### Recompiling WebAssembly from Local Fortran Sources
+From the sibling `flake-lake-model-wasm/` directory:
+```bash
+nix develop
+FLAKE_SRC_DIR=../flake-lake-model/src bash ./build.sh
+```
+Under the hood, this pipeline executes:
+- Module pre-compilation (`lfortran -c` on `data_parameters.f90`, `flake_derivedtypes.f90`, `flake_parameters.f90`, `flake_configure.f90`, `flake_albedo_ref.f90`, `flake_paramoptic_ref.f90`, `flake.f90`, `SfcFlx.f90`)
+- LLVM IR generation: `lfortran --show-llvm -c src_flake_interface_1D.f90 > flake.ll`
+- WASM object compilation: `llc -march=wasm32 -filetype=obj flake.ll -o flake.o`
+- WebAssembly linking: `wasm-ld --no-entry --export-all --import-undefined flake.o -o flake.wasm`
+- Embedded Base64 generation into `wasm-base64.js` (`(typeof window !== "undefined" ? window : globalThis).FLAKE_WASM_BASE64 = ...`)
+- Writes `flake.wasm` and `wasm-base64.js` into `model/`
 
-| Pin | Used by |
-|---|---|
-| submodule pointers (`flake-lake-model`, `flake-lake-model-wasm`) | `make build-model`, `make build-wasm`, `make test` |
-| `flake.lock` | `nix build` / `nix flake check` here |
+Record any change to `flake-lake-model/src/` in `flake-lake-model/UPSTREAM_CHANGES.md` (the log of
+drift from the original FLake code), then commit `model/flake.wasm` and `model/wasm-base64.js` in
+`flake-lake-model-wasm`.
 
-`flake.nix` makes the WASM repo build against this repo's `flake-lake-model`, so the WASM repo's
-own pin of the model (its `flake.lock`, moved weekly by its own update workflow) only matters for
-building that repo on its own.
+### Running Meta-Repo Checks Against Local Checkouts
+From `flake-lake-project/`:
+```bash
+nix flake check -L \
+  --override-input flake-lake-model path:../flake-lake-model \
+  --override-input flake-lake-model-wasm path:../flake-lake-model-wasm
+
+node validation/validate.js --model-dir ../flake-lake-model-wasm/model
+```
+
+---
+
+## 4. Flake Input Synchronization
+
+To move both pinned repository inputs in `flake.lock` to their latest remote `master`:
+```bash
+make update      # runs: nix flake update flake-lake-model flake-lake-model-wasm
+make test        # verify via nix flake check
+git commit -m "chore(nix): update flake inputs" flake.lock
+```
+
+The weekly *Weekly Nix input update* workflow (`.github/workflows/flake-update.yml`) updates
+`nixpkgs`, `flake-lake-model`, and `flake-lake-model-wasm`, runs `nix flake check -L`, and pushes
+`flake.lock` to `master` only when everything passes. Trigger it immediately with:
+```bash
+gh workflow run flake-update.yml -R taranarmo/flake-lake-project
+```
+
+Because `flake.nix` sets `flake-lake-model-wasm.inputs.flake-lake-model.follows = "flake-lake-model"`,
+the WASM repo's own `flake.lock` pin of the model only matters when building that repository on its
+own.

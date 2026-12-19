@@ -1,5 +1,5 @@
 name: "Bug Report — Validation, Parity Tests, or Meta-Workspace"
-description: Report a bug in observational validation, native-vs-WASM parity tests, submodule pinning, unified Nix/Makefile, or CI.
+description: Report a bug in observational validation, native-vs-WASM parity tests, Nix flake pinning, unified Makefile, or CI.
 title: "[Bug / Meta]: "
 labels: ["bug"]
 body:
@@ -17,7 +17,7 @@ body:
         - Observational Validation Suite (validation/validate.js, fetch_observations.py, ESA Lakes_cci, NSIDC LIAG)
         - Native-vs-WASM Parity Tests (tests/parity/parity.js, make test-parity)
         - IGB Benchmark Analysis & Root-Cause Reports (docs/IGB_BENCHMARK.md, PERPETUAL_ICE_ROOT_CAUSE.md)
-        - Meta-Workspace, Submodule Pinning & Nix Flake (flake.nix, flake.lock, Makefile, scripts/check-pins.sh)
+        - Meta-Workspace, Flake Input Pinning & Nix Flake (flake.nix, flake.lock, Makefile)
         - CI / Automated Update Workflows (.github/workflows/ci.yml, flake-update.yml)
         - Not sure / Cross-repo issue
     validations:
@@ -28,7 +28,7 @@ body:
     attributes:
       label: Command or Workflow Run
       description: Which command or CI workflow failed?
-      placeholder: "e.g., make test, make test-parity, make validate, make check-pins, nix flake check, or CI run URL"
+      placeholder: "e.g., make test, make test-parity, make validate, make update, nix flake check, or CI run URL"
     validations:
       required: true
 

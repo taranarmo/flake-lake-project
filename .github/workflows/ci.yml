@@ -16,22 +16,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # .gitmodules uses SSH URLs for local pushing; the submodules are public, so fetch them
-      # anonymously over HTTPS in CI.
-      - name: Checkout submodules (HTTPS)
-        run: |
-          git config --global url."https://github.com/".insteadOf "git@github.com:"
-          git submodule update --init
-
-      - name: Check that flake.lock and all submodule pins agree
-        run: bash ./scripts/check-pins.sh
-
       - name: Install Nix
         uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
-      # Native ctest (Release + Debug with runtime checks) and the WASM site build with its tests.
+      # Native ctest (Release + Debug with runtime checks), WASM site build + tests, and parity.
       - name: nix flake check
         run: nix flake check -L

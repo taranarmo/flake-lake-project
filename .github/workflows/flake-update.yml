@@ -1,10 +1,9 @@
-name: Weekly submodule and Nix input update
+name: Weekly Nix input update
 
-# Moves both submodules to their latest master, updates nixpkgs, re-locks flake.lock, runs the
-# pin check and `nix flake check` (ctest, site tests, native-vs-WASM parity), and pushes straight
-# to master when they pass. When they fail, it opens (or comments on) an
-# issue instead, leaving master untouched. Pushes made with GITHUB_TOKEN do not trigger other
-# workflows, so this job runs the checks itself.
+# Updates nixpkgs, flake-lake-model, and flake-lake-model-wasm in flake.lock, runs
+# `nix flake check` (ctest, site tests, native-vs-WASM parity), and pushes straight to master when
+# they pass. When they fail, it opens (or comments on) an issue instead, leaving master untouched.
+# Pushes made with GITHUB_TOKEN do not trigger other workflows, so this job runs the checks itself.
 
 on:
   schedule:
@@ -25,22 +24,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Checkout submodules (HTTPS)
-        run: |
-          git config --global url."https://github.com/".insteadOf "git@github.com:"
-          git submodule update --init
       - uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
-      - name: Update submodules and flake inputs
+      - name: Update flake inputs
         id: update
         run: |
-          git submodule update --remote
-          git add flake-lake-model flake-lake-model-wasm
           nix flake update nixpkgs flake-lake-model flake-lake-model-wasm
-          if git diff --cached --quiet && git diff --quiet flake.lock; then
+          if git diff --quiet flake.lock; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -51,14 +44,14 @@ jobs:
         id: checks
         if: steps.update.outputs.changed == 'true'
         continue-on-error: true
-        run: bash ./scripts/check-pins.sh && nix flake check -L
+        run: nix flake check -L
 
       - name: Push updated flake.lock
         if: steps.update.outputs.changed == 'true' && steps.checks.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: weekly update of submodules and nixpkgs" flake.lock flake-lake-model flake-lake-model-wasm
+          git commit -m "chore(nix): weekly update of flake inputs" flake.lock
           git push origin HEAD:${{ github.ref_name }}
 
       - name: Report failure
@@ -66,8 +59,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title="Weekly submodule and Nix input update fails checks"
-          body="Updating the submodules and \`nixpkgs\` breaks the checks: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          title="Weekly Nix input update fails checks"
+          body="Updating \`nixpkgs\`, \`flake-lake-model\`, and \`flake-lake-model-wasm\` breaks the checks: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           num=$(gh issue list --state open --search "$title in:title" --json number -q '.[0].number')
           if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
           exit 1

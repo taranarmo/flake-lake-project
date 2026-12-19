@@ -4,11 +4,11 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-lake-model = {
-      url = "git+file:./flake-lake-model";
+      url = "github:taranarmo/flake-lake-model";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-lake-model-wasm = {
-      url = "git+file:./flake-lake-model-wasm";
+      url = "github:taranarmo/flake-lake-model-wasm";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-lake-model.follows = "flake-lake-model";
     };
@@ -52,13 +52,27 @@
           '';
         });
 
-      apps = eachSystem (system: {
-        default = flake-lake-model-wasm.apps.${system}.default;
-        site = flake-lake-model-wasm.apps.${system}.default;
-        jupyterlite = flake-lake-model-wasm.apps.${system}.jupyterlite;
-        cli = flake-lake-model.apps.${system}.default;
-        dockerStream = flake-lake-model.apps.${system}.dockerStream;
-      });
+      apps = eachSystem (system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+        in {
+          default = flake-lake-model-wasm.apps.${system}.default;
+          site = flake-lake-model-wasm.apps.${system}.default;
+          jupyterlite = flake-lake-model-wasm.apps.${system}.jupyterlite;
+          cli = flake-lake-model.apps.${system}.default;
+          dockerStream = flake-lake-model.apps.${system}.dockerStream;
+          validate = {
+            type = "app";
+            program = toString (pkgs.writeShellScript "flake-validate" ''
+              if [ ! -f ./validation/validate.js ]; then
+                echo "Run from the flake-lake-project root (missing ./validation/validate.js)" >&2
+                exit 1
+              fi
+              export FLAKE_WASM_MODEL_DIR="${flake-lake-model-wasm}/model"
+              exec ${pkgs.nodejs}/bin/node ./validation/validate.js "$@"
+            '');
+          };
+        });
 
       devShells = eachSystem (system:
         let
@@ -85,20 +99,21 @@
             shellHook = ''
               # lfortran's setup hook exports FC=lfortran; the native build needs gfortran.
               export FC=gfortran
+              export FLAKE_WASM_MODEL_DIR="${flake-lake-model-wasm}/model"
               echo "=========================================================="
               echo " FLake Lake Model & WebAssembly Meta Workspace"
               echo "=========================================================="
-              echo " Submodules:"
+              echo " Pinned Flake Inputs (flake.lock):"
               echo "   - flake-lake-model:      Fortran core physics & CLI"
               echo "   - flake-lake-model-wasm: WebAssembly runtime & web app"
               echo ""
               echo " Quick Commands:"
-              echo "   make test         - Check pins, run all Fortran and WASM test suites"
+              echo "   make test         - Run all checks (Fortran CTest, site tests, parity)"
               echo "   make build        - Build Fortran CLI and WebAssembly site"
-              echo "   make build-wasm   - Recompile flake.wasm from flake-lake-model/src"
-              echo "   make jupyterlite  - Build JupyterLite (Fortran & Python) lab"
+              echo "   make test-parity  - Run native-vs-WASM parity test"
+              echo "   make validate     - Run observational validation suite"
               echo "   make serve        - Serve WebAssembly application (port 8000)"
-              echo "   make sync         - Update submodules to remote HEAD (then: make lock)"
+              echo "   make update       - Update pinned flake inputs in flake.lock"
               echo "=========================================================="
             '';
           };

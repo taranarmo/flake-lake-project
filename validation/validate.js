@@ -13,26 +13,62 @@
  * Writes validation/results/summary.json and docs/VALIDATION.md.
  * ERA5 responses are cached in validation/.cache/ (not committed).
  *
- * Usage: node validation/validate.js [--offline] [lake ...]
+ * Usage: node validation/validate.js [--offline] [--model-dir <path>] [lake ...]
  */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const MODEL = path.join(ROOT, 'flake-lake-model-wasm', 'model');
 const DATA = path.join(__dirname, 'data');
 const CACHE = path.join(__dirname, '.cache');
 const RESULTS = path.join(__dirname, 'results');
+
+const rawArgs = process.argv.slice(2);
+let offline = false;
+let modelDirArg = null;
+const only = [];
+for (let i = 0; i < rawArgs.length; i++) {
+  const a = rawArgs[i];
+  if (a === '--offline') {
+    offline = true;
+  } else if (a === '--model-dir') {
+    if (i + 1 >= rawArgs.length) {
+      console.error('error: --model-dir requires a path argument');
+      process.exit(1);
+    }
+    modelDirArg = rawArgs[++i];
+  } else if (a.startsWith('--model-dir=')) {
+    modelDirArg = a.slice('--model-dir='.length);
+  } else {
+    only.push(a);
+  }
+}
+
+function resolveModelDir() {
+  if (modelDirArg) return path.resolve(modelDirArg);
+  if (process.env.FLAKE_WASM_MODEL_DIR) return path.resolve(process.env.FLAKE_WASM_MODEL_DIR);
+  const candidates = [
+    path.resolve(ROOT, '..', 'flake-lake-model-wasm', 'model'),
+    path.join(ROOT, 'flake-lake-model-wasm', 'model')
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'flake-engine.js'))) return dir;
+  }
+  console.error(
+    'error: could not locate flake-lake-model-wasm/model/flake-engine.js.\n' +
+    'Run via `nix run .#validate` or inside `nix develop`, set FLAKE_WASM_MODEL_DIR,\n' +
+    'pass --model-dir <path>, or clone flake-lake-model-wasm as a sibling directory.'
+  );
+  process.exit(1);
+}
+
+const MODEL = resolveModelDir();
 
 require(path.join(MODEL, 'wasm-base64.js'));
 const FLakeEngine = require(path.join(MODEL, 'flake-engine.js'));
 const { fetchOpenMeteoSeries } = require(path.join(MODEL, 'lib', 'providers.js'));
 const { CURATED_BENCHMARKS } = require(path.join(MODEL, 'lib', 'catalog.js'));
-
-const args = process.argv.slice(2);
-const offline = args.includes('--offline');
-const only = args.filter(a => !a.startsWith('--'));
 
 // Spin-up year first, then the evaluated years.
 const RUNS = {

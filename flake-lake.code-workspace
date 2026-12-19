@@ -6,11 +6,11 @@
     },
     {
       "name": "FLake Fortran Model",
-      "path": "flake-lake-model"
+      "path": "../flake-lake-model"
     },
     {
       "name": "FLake WASM Runtime & UI",
-      "path": "flake-lake-model-wasm"
+      "path": "../flake-lake-model-wasm"
     }
   ],
   "settings": {
