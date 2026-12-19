@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # .gitmodules uses SSH URLs for local pushing; the submodules are public, so fetch them
       # anonymously over HTTPS in CI.
@@ -27,7 +27,7 @@ jobs:
         run: bash ./scripts/check-pins.sh
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v30
+        uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
