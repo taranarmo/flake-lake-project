@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Checks that every copy of a pin agrees, so `nix build` here, `make` here, and the submodules'
-# own builds all use the same sources:
-#   1. flake.lock's flake-lake-model / flake-lake-model-wasm revs == the submodule commits
-#      recorded in this repo (and neither lock entry is a dirty working tree);
-#   2. flake-lake-model-wasm's nested flake-lake-model submodule == this repo's flake-lake-model.
-# Fix with:  make lock   (after committing inside the submodules and `git add`-ing them here)
+# Checks that flake.lock's flake-lake-model / flake-lake-model-wasm revs equal the submodule
+# commits recorded in this repo (and that neither lock entry is a dirty working tree), so
+# `nix build` / `nix flake check` here build exactly what `make` builds from the checkouts.
+# flake.nix makes flake-lake-model-wasm use *this* flake-lake-model, so the WASM repo's own pin
+# of the model does not matter here.
+# Fix with:  make sync   (or `make lock` after `git add`-ing submodule changes yourself)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -27,13 +27,4 @@ PY
   fi
 done
 
-root_model="$(gitlink flake-lake-model)"
-nested_model="$(git -C flake-lake-model-wasm ls-files -s flake-lake-model | awk '{print $2}')"
-if [ -n "${nested_model}" ] && [ "${nested_model}" != "${root_model}" ]; then
-  echo "MISMATCH flake-lake-model-wasm/flake-lake-model=${nested_model} vs flake-lake-model=${root_model}" >&2
-  echo "  update it: git -C flake-lake-model-wasm/flake-lake-model checkout ${root_model} && git -C flake-lake-model-wasm add flake-lake-model" >&2
-  status=1
-else
-  echo "ok nested flake-lake-model-wasm/flake-lake-model @ ${nested_model}"
-fi
 exit "${status}"

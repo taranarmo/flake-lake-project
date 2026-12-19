@@ -18,10 +18,10 @@ jobs:
 
       # .gitmodules uses SSH URLs for local pushing; the submodules are public, so fetch them
       # anonymously over HTTPS in CI.
-      - name: Checkout submodules (recursive, HTTPS)
+      - name: Checkout submodules (HTTPS)
         run: |
           git config --global url."https://github.com/".insteadOf "git@github.com:"
-          git submodule update --init --recursive
+          git submodule update --init
 
       - name: Check that flake.lock and all submodule pins agree
         run: bash ./scripts/check-pins.sh

@@ -29,8 +29,7 @@ Builds the Fortran CLI model (`flake-lake-model/build`) and compiles the static 
 make test
 ```
 Executes:
-1. `scripts/check-pins.sh`: `flake.lock` and the submodule pointers (including the WASM repo's
-   nested `flake-lake-model`) must name the same commits.
+1. `scripts/check-pins.sh`: `flake.lock` and the submodule pointers must name the same commits.
 2. `make -C flake-lake-model test` (CTest): the three example runs, a comparison of each against
    the IGB reference output `examples/*/*.test` (`test/compare_reference.py`; see
    [IGB_BENCHMARK.md](IGB_BENCHMARK.md) for what the tolerances mean), and two tests that the CLI
@@ -64,9 +63,9 @@ When modifying physics in `flake-lake-model/src/`:
    nix develop ./flake-lake-model-wasm
    ```
 2. Run the build script. From the meta-project root, `make build-wasm` compiles this checkout's
-   `flake-lake-model/src`; inside the WASM repo, `./build.sh` compiles its nested submodule
-   (override with `FLAKE_SRC_DIR=...`). Intermediates go to a temporary directory, so nothing is
-   written into the submodule:
+   `flake-lake-model/src`; inside the WASM repo on its own, `./build.sh` downloads the commit its
+   `flake.lock` pins (override with `FLAKE_SRC_DIR=...`). Intermediates go to a temporary
+   directory, so nothing is written into any source tree:
    ```bash
    make build-wasm
    ```
@@ -90,22 +89,23 @@ When modifying physics in `flake-lake-model/src/`:
 
 ## 4. Git Submodule Synchronization
 
-To update both submodules to their latest remote HEAD:
+To move both submodules to their latest remote master:
 ```bash
-make sync
-git add flake-lake-model flake-lake-model-wasm
-make lock        # re-locks the flake inputs to those commits and runs check-pins
+make sync        # submodule update --remote, git add, re-lock flake.lock, check pins
+git commit -m "chore: update submodules" flake-lake-model flake-lake-model-wasm flake.lock
 ```
-The Fortran sources are pinned in four places, and `make check-pins` (also part of `make test`
-and CI) fails if any disagree:
+The weekly *submodule and Nix input update* workflow does the same (plus nixpkgs), runs
+`nix flake check`, and pushes to master only when everything passes; trigger it immediately with
+`gh workflow run flake-update.yml -R taranarmo/flake-lake-project`.
+
+There are two pins of each submodule here, and `make check-pins` (also part of `make test` and
+CI) fails if they disagree:
 
 | Pin | Used by |
 |---|---|
-| `flake-lake-model` submodule here | `make build-model`, `make build-wasm` |
-| `flake.lock` → `flake-lake-model` | `nix build` / `nix flake check` here |
-| `flake-lake-model-wasm/flake-lake-model` submodule | the WASM repo's `build.sh`, `src` symlink |
-| `flake-lake-model-wasm/flake.lock` → `flake-lake-model` | the WASM repo's own `nix build` (checked by its `scripts/check_model_pin.sh`) |
+| submodule pointers (`flake-lake-model`, `flake-lake-model-wasm`) | `make build-model`, `make build-wasm`, `make test` |
+| `flake.lock` | `nix build` / `nix flake check` here |
 
-After changing `flake-lake-model`, also move the nested pin
-(`git -C flake-lake-model-wasm/flake-lake-model checkout <rev>`, then
-`nix flake update flake-lake-model` inside `flake-lake-model-wasm`).
+`flake.nix` makes the WASM repo build against this repo's `flake-lake-model`, so the WASM repo's
+own pin of the model (its `flake.lock`, moved weekly by its own update workflow) only matters for
+building that repo on its own.

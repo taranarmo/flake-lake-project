@@ -60,6 +60,7 @@ check-pins:
 # Re-lock the submodule flake inputs to the commits currently checked out.
 # Commit inside the submodules first: a dirty submodule is locked as "-dirty" and fails check-pins.
 lock:
+	@git add flake-lake-model flake-lake-model-wasm
 	@nix flake update flake-lake-model flake-lake-model-wasm
 	@bash ./scripts/check-pins.sh
 
@@ -80,13 +81,13 @@ serve:
 	@echo "=== Serving FLake Web Application on http://localhost:8000 ==="
 	@cd flake-lake-model-wasm && uv run build_site.py && uv run python scripts/serve.py _site 8000
 
-# Moves the submodules to their remote HEADs. Afterwards: review, `git add` the submodules,
-# run `make lock`, and commit flake.lock together with the new pointers.
+# Moves both submodules to their remote master, re-locks flake.lock to them and checks the pins.
+# Then review and commit: git commit -m "chore: update submodules" flake-lake-model flake-lake-model-wasm flake.lock
 sync:
 	@echo "=== Updating Submodules to Remote HEAD ==="
-	@git submodule update --remote --merge
-	@git status
-	@echo "Next: git add flake-lake-model flake-lake-model-wasm && make lock"
+	@git submodule update --init --remote
+	@$(MAKE) --no-print-directory lock
+	@git status --short flake-lake-model flake-lake-model-wasm flake.lock
 
 clean:
 	@echo "=== Cleaning Build Artifacts ==="
