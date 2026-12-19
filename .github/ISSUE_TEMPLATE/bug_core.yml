@@ -1,0 +1,93 @@
+name: "Bug Report — Core Model, CLI, C API, Python, or Docker"
+description: Report a bug in the Fortran 90 core physics, CLI driver, C API, Python bindings, Docker image, or WASM compilation.
+title: "[Bug / Core]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in the FLake core model (`taranarmo/flake-lake-model`).
+        All FLake issues are tracked centrally here in `taranarmo/flake-lake-project`.
+        If the issue only affects the browser simulator, JupyterLite notebooks, or website, please use the **Bug Report — Web Simulator, JupyterLite, or Website** form instead; for validation, parity tests, or workspace tooling, use the **Bug Report — Validation, Parity Tests, or Meta-Workspace** form.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which component of the core repository is affected?
+      options:
+        - Core Physics / Parameterizations (src/flake.f90, SfcFlx.f90, *.incf)
+        - 1D Fortran Interface (src/src_flake_interface_1D.f90)
+        - C API & Shared Library (include/flake.h, app/flake_capi.f90, libflake)
+        - Python Bindings (python/flake_lake, cli_compat)
+        - CLI Driver & Namelist Parsing (app/flake_cli.f90)
+        - Build System & Packaging (CMake, GNU Make, Nix)
+        - Docker / OCI Container Runtime (ghcr.io/taranarmo/flake-lake-model, Dockerfile)
+        - LFortran / WebAssembly Compilation (nix build .#wasm, build_and_test_wasm.sh, test_wasm.js)
+        - Verification Examples & Reference Outputs (examples/, compare_reference.py)
+        - Not sure / Multiple components
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Build / Runtime Environment
+      description: How are you building or running FLake?
+      options:
+        - Native Linux (gfortran + CMake / Make)
+        - Native macOS (gfortran + CMake / Make)
+        - Windows / WSL / MSYS2
+        - Python Bindings Consumer (pip / ctypes / nix build .#python)
+        - C / C++ Host Integration (libflake + include/flake.h)
+        - Nix (nix build / nix develop / nix flake check)
+        - Docker / OCI Container (ghcr.io/taranarmo/flake-lake-model)
+        - LFortran / WASM (nix build .#wasm or make build-wasm)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug
+      description: A clear and concise description of the defect or physical/numerical anomaly.
+      placeholder: Describe what went wrong...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce & Configuration
+      description: Provide the exact commands, `.nml` namelist settings, Python/C snippet, or minimal forcing input needed to reproduce the issue, plus compiler/tool/container versions (`gfortran --version`, `cmake --version`, `python3 --version`, `lfortran --version`, or container tag). Mention if tested with Debug runtime checks (`make test-debug` / `-DFLAKE_ENABLE_CHECKS=ON`).
+      value: |
+        1. Build / install with ...
+        2. Run `./build/flake ...` (or Python/C snippet)
+        3. Namelist / parameters ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What output, state evolution, or exit/status code did you expect, and what did you observe instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Compiler Output, Runtime Logs, or Result Snippet
+      description: Paste relevant terminal output, `.rslt` lines, traceback, or error messages.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I searched existing open issues in flake-lake-project to make sure this is not a duplicate.
+          required: true

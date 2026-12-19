@@ -1,0 +1,76 @@
+name: "Bug Report — Validation, Parity Tests, or Meta-Workspace"
+description: Report a bug in observational validation, native-vs-WASM parity tests, submodule pinning, unified Nix/Makefile, or CI.
+title: "[Bug / Meta]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in the `flake-lake-project` meta-workspace, validation suite, parity tests, or benchmark analyses.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Area
+      description: Which part of the meta-workspace is affected?
+      options:
+        - Observational Validation Suite (validation/validate.js, fetch_observations.py, ESA Lakes_cci, NSIDC LIAG)
+        - Native-vs-WASM Parity Tests (tests/parity/parity.js, make test-parity)
+        - IGB Benchmark Analysis & Root-Cause Reports (docs/IGB_BENCHMARK.md, PERPETUAL_ICE_ROOT_CAUSE.md)
+        - Meta-Workspace, Submodule Pinning & Nix Flake (flake.nix, flake.lock, Makefile, scripts/check-pins.sh)
+        - CI / Automated Update Workflows (.github/workflows/ci.yml, flake-update.yml)
+        - Not sure / Cross-repo issue
+    validations:
+      required: true
+
+  - type: input
+    id: command
+    attributes:
+      label: Command or Workflow Run
+      description: Which command or CI workflow failed?
+      placeholder: "e.g., make test, make test-parity, make validate, make check-pins, nix flake check, or CI run URL"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Host Platform & Tool Versions
+      description: Share your OS/architecture and relevant tool versions (`nix --version`, `node --version`, `python3 --version`, git commit SHA).
+      placeholder: "e.g., x86_64-linux, Nix 2.24, Node 22, Python 3.12, commit d1c32d8"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug
+      description: A clear and concise description of the failure or discrepancy.
+      placeholder: Describe what went wrong...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What did you expect to observe, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal Output, Parity Diff, or Validation Metrics
+      description: Paste relevant terminal output, parity diffs, or validation metrics.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I searched existing open issues in flake-lake-project to make sure this is not a duplicate.
+          required: true

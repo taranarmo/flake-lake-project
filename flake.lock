@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797632217,
-        "narHash": "sha256-MRC4oEmXg+XQIgZWOuBZbChpkweo1fQmSXGmIK5Lk6I=",
+        "lastModified": 1797694954,
+        "narHash": "sha256-Ak8/PibGBZSDbS9dWW0syRt6Q/oW1q+PznFowtPeJuE=",
         "ref": "refs/heads/master",
-        "rev": "0fb6df9f381977623cda2dd56b87cabac2b1e701",
-        "revCount": 26,
+        "rev": "4215a3e6c8d425db7856b74c5fa64ea05b82d7da",
+        "revCount": 27,
         "type": "git",
         "url": "file:./flake-lake-model"
       },
@@ -32,11 +32,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797673398,
-        "narHash": "sha256-t2bjxi5FcRRs5sz0pnj1j2JzN+z1SdEVqHVUqPAoTnc=",
+        "lastModified": 1797694954,
+        "narHash": "sha256-v+ErY2LFrXH6rITHVInPduGQlZhAzY5fSMom5Boa7vM=",
         "ref": "refs/heads/master",
-        "rev": "151a3dc48cb54107049d18c1ccb65ffa16afcc7d",
-        "revCount": 63,
+        "rev": "7ce0fde1d1dd17a05cdd98faa0c4ed2486392a53",
+        "revCount": 64,
         "type": "git",
         "url": "file:./flake-lake-model-wasm"
       },

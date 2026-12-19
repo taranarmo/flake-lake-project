@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Online WebAssembly Simulator
+    url: https://taranarmo.github.io/flake-lake-model-wasm/model/
+    about: Run FLake interactively in the browser without installing anything.
+  - name: JupyterLite Notebooks (Fortran & Python)
+    url: https://taranarmo.github.io/flake-lake-model-wasm/jupyter/lab/index.html?path=01_FLake_Fortran_Playground.ipynb
+    about: Launch interactive browser notebooks with xeus-lfortran and xeus-python.
+  - name: FLake Discussion Forum & Mailing List
+    url: https://taranarmo.github.io/flake-lake-model-wasm/forum.html
+    about: Community forum and mailing list (lakemodel@googlegroups.com) for scientific modeling discussions.

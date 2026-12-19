@@ -25,7 +25,7 @@ flake-lake-project/ (Meta-Workspace)
 ├── scripts/check-pins.sh    [Checks flake.lock and submodule pins agree]
 ├── validation/              [Observation subsets + scripts behind docs/VALIDATION.md]
 ├── tests/parity/            [Native-vs-WASM parity test]
-├── .github/workflows/ci.yml [CI: pin check + nix flake check]
+├── .github/                 [CI, issue forms, and PR template]
 ├── flake-lake.code-workspace [Multi-root IDE workspace configuration]
 ├── flake.nix                [Hermetic Nix flake providing unified shells & build targets]
 └── Makefile                 [Convenient development shortcuts]
@@ -98,6 +98,14 @@ For detailed technical references, consult the [docs/](./docs/) directory:
 - [Validation Against Lake Observations](./docs/VALIDATION.md) (ESA Lakes_cci surface temperature, NSIDC ice dates; `make validate`)
 - Drift from the original FLake code and known core-model issues:
   [`flake-lake-model/UPSTREAM_CHANGES.md`](./flake-lake-model/UPSTREAM_CHANGES.md)
+
+---
+
+## Issues & Contributions
+
+All bug reports, feature requests, documentation updates, and usage questions for `flake-lake-project`, `flake-lake-model`, and `flake-lake-model-wasm` are tracked centrally in [GitHub Issues](https://github.com/taranarmo/flake-lake-project/issues/new/choose).
+
+Pull requests should target the repository containing the code being changed and reference central issues with `Fixes taranarmo/flake-lake-project#<id>` (or `Refs taranarmo/flake-lake-project#<id>` when follow-up PRs are needed in another repository).
 
 ---
 

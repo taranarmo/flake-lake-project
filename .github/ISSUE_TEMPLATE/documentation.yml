@@ -1,0 +1,49 @@
+name: Documentation, Website Content & Benchmarks
+description: Report gaps or inaccuracies in technical docs, READMEs, website pages, notebooks, publications/users entries, or examples.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Documentation Scope
+      description: Which repository or content area needs improvement?
+      options:
+        - Technical Docs & Reports (flake-lake-project/docs/*.md)
+        - Upstream Changes & Core README / Examples (flake-lake-model)
+        - Website Pages & Directories (content/*.md, including users.md & papers.md)
+        - Sidebar News (site_data/news.json)
+        - JupyterLite Notebooks & Guides (jupyter/content/*.ipynb, README.md)
+        - Web / Meta Repository README or Developer Guides
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: File Path or Page URL
+      description: Link to the page or name the source file (e.g., `docs/VALIDATION.md`, `flake-lake-model/UPSTREAM_CHANGES.md`, `content/users.md`, `site_data/news.json`, `https://taranarmo.github.io/flake-lake-model-wasm/docs.html`).
+      placeholder: "e.g., docs/VALIDATION.md or https://taranarmo.github.io/flake-lake-model-wasm/docs.html"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: doc_type
+    attributes:
+      label: Type of Content Issue
+      options:
+        - Outdated or inaccurate technical explanation
+        - Missing documentation or unclear instructions
+        - Broken link or missing download/release asset
+        - Add or update entry (Publications, Users Directory, News, Datasets)
+        - Typo, formatting, or accessibility issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details & Suggested Correction
+      description: Describe what needs to be added, fixed, or clarified.
+    validations:
+      required: true

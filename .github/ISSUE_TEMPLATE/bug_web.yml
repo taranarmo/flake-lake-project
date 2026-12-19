@@ -1,0 +1,111 @@
+name: "Bug Report — Web Simulator, JupyterLite, or Website"
+description: Report a bug in the interactive WebAssembly simulator, JupyterLite notebooks, forcing providers, or static website.
+title: "[Bug / Web]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in the FLake WebAssembly app, JupyterLite lab, or portal (`taranarmo/flake-lake-model-wasm`).
+        All FLake issues are tracked centrally here in `taranarmo/flake-lake-project`.
+        If the issue only affects the Fortran 90 core physics, CLI, C API, Python bindings, or Docker image, please use the **Bug Report — Core Model, CLI, C API, Python, or Docker** form instead.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Area
+      description: Which part of the web application, JupyterLite lab, or site is affected?
+      options:
+        - Interactive Simulation UI (Visualizer, Charts, Controls, Shareable Permalinks)
+        - Atmospheric Forcing & Weather Providers (Open-Meteo ERA5/Forecast, NASA POWER, Offline Climatology)
+        - Global Map & Planetary Harmonic Climatology (geo-picker.js, climate.js, scripts/)
+        - Direct Model Calculator (Single-Step ODE)
+        - WebAssembly Engine & Numerical Output (flake-engine.js, flake.wasm, wasm-base64.js)
+        - JupyterLite Lab & Notebooks (jupyter/, xeus-lfortran, xeus-python)
+        - Static Website Content, Navigation, Search, or Large Data Releases (content/, data-v1)
+        - Offline file:// Mode, Local Dev Server (serve.py / COOP+COEP), Nix, or GitHub Pages Deployment
+        - Not sure / Multiple areas
+    validations:
+      required: true
+
+  - type: dropdown
+    id: forcing_mode
+    attributes:
+      label: Forcing Mode (if applicable)
+      description: Which forcing mode or runtime was active when the issue occurred?
+      options:
+        - Not applicable
+        - Weather API — Past Year / Forecast (Open-Meteo / NASA POWER)
+        - Weather API — Multi-Year Range (ERA5 1940+)
+        - Perpetual Year Equilibrium (Global Map or Reference Lake)
+        - Curated Benchmark Dataset (Heiligensee, Mueggelsee, Stechlinsee)
+        - Custom File Upload (.dat / .csv / .tsv)
+        - Synthetic Data / Manual Sliders
+        - Direct Calculator (Single-Step ODE)
+        - JupyterLite Notebook (Fortran / Python)
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug
+      description: A clear and concise description of what went wrong.
+      placeholder: Tell us what happened...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Provide exact steps to reproduce. If possible, click the **Share** button in the simulator and paste the Shareable Permalink, along with lake depth, fetch, extinction, coordinates, or sample input.
+      value: |
+        1. Open ... (or paste Shareable Permalink)
+        2. Select forcing mode / preset ...
+        3. Adjust parameters ...
+        4. Observe error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS, and URL / Permalink
+      description: Include browser name/version, OS, device type (desktop/mobile), and whether you used live GitHub Pages, a local server (`scripts/serve.py` / `nix run`), or offline `file://`.
+      placeholder: "e.g., Firefox 131 on Ubuntu 24.04 (Desktop) at https://taranarmo.github.io/flake-lake-model-wasm/model/"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console Errors or Exported Simulation JSON
+      description: Open browser DevTools Console (F12) and paste any errors, or paste exported simulation JSON.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or Additional Visual Context
+      description: Drag and drop screenshots or screen recordings here if applicable.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I searched existing open issues in flake-lake-project to make sure this is not a duplicate.
+          required: true

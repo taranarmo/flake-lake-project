@@ -1,0 +1,49 @@
+name: Feature Request
+description: Propose a new capability across the Fortran core, C API, Python bindings, Web simulator, JupyterLite, validation, or tooling.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Area
+      description: Which repository or subsystem does this feature relate to?
+      options:
+        - Core Fortran Physics / Parameterizations (flake-lake-model)
+        - CLI Driver, Namelist, or Output Formats (flake-lake-model)
+        - C API / Shared Library / Host Model Coupling (flake-lake-model)
+        - Python Bindings (flake-lake-model)
+        - Docker / OCI Packaging & Build Systems (flake-lake-model)
+        - Web Simulator UI, Charts, Permalinks, or Data Export (flake-lake-model-wasm)
+        - Atmospheric Forcing, Weather Providers, or Climatology (flake-lake-model-wasm)
+        - Direct ODE Calculator (flake-lake-model-wasm)
+        - JupyterLite Lab & Notebooks (flake-lake-model-wasm)
+        - Website Content, Publications, Users Directory, or Datasets (flake-lake-model-wasm)
+        - Observational Validation, Parity Tests, or Meta-Workspace (flake-lake-project)
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation & Use Case
+      description: What scientific, operational, or developer workflow friction or use case does this address?
+      placeholder: I am trying to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design / Solution
+      description: Describe the desired API, namelist, UI controls, or output changes. Mention backwards compatibility and LFortran WASM compatibility if modifying `src/`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Scientific References, Alternatives, or Prior Art
+      description: Link relevant papers, host-model conventions (e.g., ICON, COSMO, IFS), alternatives considered, or related PRs/issues.
+    validations:
+      required: false

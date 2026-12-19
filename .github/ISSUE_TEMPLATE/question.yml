@@ -1,0 +1,35 @@
+name: Question / Usage & Integration Help
+description: Ask a question about building or coupling FLake, Python/C bindings, the web simulator, JupyterLite, or validation.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      description: What area does your question relate to?
+      options:
+        - Fortran Core, Namelists, CLI, or Host-Model Coupling
+        - C API or Python Bindings (flake_lake)
+        - WebAssembly Simulator, Forcing Inputs, or Direct Calculator
+        - JupyterLite Notebooks (Fortran / Python)
+        - Docker, Nix, or Local Build Setup
+        - Observational Validation, Benchmarks, or Interpreting Results
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: Ask clearly what you would like help understanding or accomplishing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Environment, Parameters & Context
+      description: Share your compiler/build setup, target host model, simulation mode, lake parameters, input format, or documentation pages already checked.
+    validations:
+      required: false
